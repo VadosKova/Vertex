@@ -1,7 +1,9 @@
 package com.example.vertex.testutil
 
 import com.example.vertex.core.security.TokenCipher
+import com.example.vertex.domain.model.Gender
 import com.example.vertex.domain.model.LoginResult
+import com.example.vertex.domain.model.RegisterResult
 import com.example.vertex.domain.model.Session
 import com.example.vertex.domain.model.User
 import com.example.vertex.domain.repository.AuthRepository
@@ -14,8 +16,20 @@ val TEST_SESSION = Session(accessToken = "access-token-123", refreshToken = "ref
 
 class FakeAuthRepository(var result: LoginResult = LoginResult.Success(TEST_SESSION)) : AuthRepository {
     data class Call(val email: String, val password: String, val rememberMe: Boolean)
+    data class RegisterCall(
+        val email: String, val username: String, val gender: Gender, val password: String, val language: String,
+    )
 
     val calls = mutableListOf<Call>()
+    var registerResult: RegisterResult = RegisterResult.Success(TEST_SESSION)
+    val registerCalls = mutableListOf<RegisterCall>()
+
+    override suspend fun register(
+        email: String, username: String, gender: Gender, password: String, language: String,
+    ): RegisterResult {
+        registerCalls += RegisterCall(email, username, gender, password, language)
+        return registerResult
+    }
 
     override suspend fun login(email: String, password: String, rememberMe: Boolean): LoginResult {
         calls += Call(email, password, rememberMe)

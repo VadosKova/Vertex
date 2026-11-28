@@ -115,6 +115,10 @@ class LoginViewModelTest {
             override suspend fun login(email: String, password: String, rememberMe: Boolean): LoginResult {
                 count++; return gate.await()
             }
+            override suspend fun register(
+                email: String, username: String, gender: com.example.vertex.domain.model.Gender,
+                password: String, language: String,
+            ): com.example.vertex.domain.model.RegisterResult = error("unused")
         }
         val vm = LoginViewModel(LoginUseCase(slowRepo, storage)).apply { fill() }
 

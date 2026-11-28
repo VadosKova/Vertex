@@ -10,14 +10,18 @@ import com.example.vertex.data.auth.AuthApi
 import com.example.vertex.data.auth.RemoteAuthRepository
 import com.example.vertex.data.session.DataStoreSessionStorage
 import com.example.vertex.data.settings.DataStoreSettingsRepository
+import com.example.vertex.domain.repository.AuthRepository
 import com.example.vertex.domain.repository.SessionStorage
 import com.example.vertex.domain.repository.SettingsRepository
 import com.example.vertex.domain.usecase.LoginUseCase
 import com.example.vertex.domain.usecase.ObserveThemeModeUseCase
+import com.example.vertex.domain.usecase.RegisterUseCase
 import com.example.vertex.domain.usecase.SetThemeModeUseCase
+import java.util.Locale
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_settings")
 private val Context.sessionDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_session")
+
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
@@ -33,7 +37,12 @@ class AppContainer(context: Context) {
     private val sessionStorage: SessionStorage by lazy {
         DataStoreSessionStorage(appContext.sessionDataStore, KeystoreTokenCipher())
     }
-    val loginUseCase: LoginUseCase by lazy {
-        LoginUseCase(RemoteAuthRepository(authApi), sessionStorage)
+    private val authRepository: AuthRepository by lazy { RemoteAuthRepository(authApi) }
+
+    val loginUseCase: LoginUseCase by lazy { LoginUseCase(authRepository, sessionStorage) }
+    val registerUseCase: RegisterUseCase by lazy {
+        RegisterUseCase(authRepository, sessionStorage) {
+            if (Locale.getDefault().language == "uk") "uk" else "en"
+        }
     }
 }

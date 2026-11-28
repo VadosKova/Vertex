@@ -19,6 +19,7 @@ class RemoteAuthRepositoryTest {
 
     private fun repoThatThrows(t: Throwable) = RemoteAuthRepository(object : AuthApi {
         override suspend fun login(body: LoginRequest): LoginResponse = throw t
+        override suspend fun register(body: RegisterRequest): LoginResponse = throw t
     })
 
     private fun httpError(code: Int, retryAfter: String? = null): HttpException {
@@ -67,6 +68,7 @@ class RemoteAuthRepositoryTest {
                 sent = body
                 return LoginResponse("acc", "ref", UserDto(3, "a@b.co", "Anna", "female", "uk"))
             }
+            override suspend fun register(body: RegisterRequest): LoginResponse = error("unused")
         })
         val result = repo.login("a@b.co", "Secret1!", rememberMe = false)
         assertTrue(result is LoginResult.Success)

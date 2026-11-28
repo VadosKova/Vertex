@@ -13,6 +13,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.vertex.R
 import com.example.vertex.feature.intro.IntroRoute
 import com.example.vertex.feature.login.LoginRoute
+import com.example.vertex.feature.register.RegisterRoute
 
 object Routes {
     const val INTRO = "intro"
@@ -20,6 +21,7 @@ object Routes {
     const val REGISTER = "register"
     const val FORGOT = "forgot"
     const val HOME = "home"
+    const val AVATAR_SETUP = "avatar_setup"
 }
 
 @Composable
@@ -41,12 +43,24 @@ fun VertexNavHost() {
                     }
                 },
                 onForgotPasswordClick = { navController.navigate(Routes.FORGOT) },
-                onRegisterClick = { navController.navigate(Routes.REGISTER) },
+                onRegisterClick = {
+                    navController.navigate(Routes.REGISTER) { popUpTo(Routes.LOGIN) { inclusive = true } }
+                },
             )
         }
-        composable(Routes.REGISTER) { Placeholder(R.string.placeholder_register) }
+        composable(Routes.REGISTER) {
+            RegisterRoute(
+                onRegistered = {
+                    navController.navigate(Routes.AVATAR_SETUP) {
+                        popUpTo(Routes.INTRO) { inclusive = true }
+                    }
+                },
+                onBackClick = { navController.popBackStack() },
+            )
+        }
         composable(Routes.FORGOT) { Placeholder(R.string.placeholder_forgot) }
         composable(Routes.HOME) { Placeholder(R.string.placeholder_home) }
+        composable(Routes.AVATAR_SETUP) { Placeholder(R.string.placeholder_avatar) }
     }
 }
 
