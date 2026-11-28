@@ -1,7 +1,6 @@
 package com.example.vertex.domain.model
 
 sealed interface RegisterError {
-    /** 400 від сервера: які саме поля він відхилив. */
     data class Validation(
         val emailTaken: Boolean = false,
         val emailInvalid: Boolean = false,
