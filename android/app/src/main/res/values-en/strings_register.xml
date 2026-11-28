@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="register_title">Create account</string>
+    <string name="register_subtitle">Start your journey into 3D shopping</string>
+    <string name="field_username">Name</string>
+    <string name="register_gender_label">Choose your avatar\'s gender:</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="register_button">SIGN UP</string>
+    <string name="register_or_with">OR WITH</string>
+    <string name="register_google_cd">Continue with Google</string>
+    <string name="register_google_soon">Google sign-in is coming soon</string>
+    <string name="action_back">Back</string>
+
+    <string name="field_error_username_empty">Enter your name</string>
+    <string name="field_error_username_short">At least 2 characters</string>
+    <string name="field_error_username_long">At most 30 characters</string>
+    <string name="field_error_username_invalid">Name contains invalid characters</string>
+    <string name="field_error_email_taken">This email is already registered</string>
+    <string name="field_error_password_short">At least 8 characters</string>
+    <string name="field_error_password_long">At most 128 characters</string>
+    <string name="field_error_password_no_digit">Add at least one digit</string>
+    <string name="field_error_password_no_special">Add a special character, e.g. ! or ?</string>
+    <string name="field_error_password_rejected">Password is too simple, choose a stronger one</string>
+
+    <string name="error_too_many_register_title">Too many sign-up attempts</string>
+
+    <string name="placeholder_avatar">Avatar creation (next stage)</string>
+</resources>

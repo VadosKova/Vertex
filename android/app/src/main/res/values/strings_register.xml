@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="register_title">Створити акаунт</string>
+    <string name="register_subtitle">Почніть свій шлях у світі 3D-шопінгу</string>
+    <string name="field_username">Ім\'я</string>
+    <string name="register_gender_label">Оберіть стать аватара:</string>
+    <string name="gender_male">Чоловіча стать</string>
+    <string name="gender_female">Жіноча стать</string>
+    <string name="register_button">ЗАРЕЄСТРУВАТИСЬ</string>
+    <string name="register_or_with">АБО ЧЕРЕЗ</string>
+    <string name="register_google_cd">Продовжити через Google</string>
+    <string name="register_google_soon">Вхід через Google з\'явиться пізніше</string>
+    <string name="action_back">Назад</string>
+
+    <string name="field_error_username_empty">Введіть ім\'я</string>
+    <string name="field_error_username_short">Мінімум 2 символи</string>
+    <string name="field_error_username_long">Максимум 30 символів</string>
+    <string name="field_error_username_invalid">Ім\'я містить недопустимі символи</string>
+    <string name="field_error_email_taken">Цей e-mail уже зареєстровано</string>
+    <string name="field_error_password_short">Мінімум 8 символів</string>
+    <string name="field_error_password_long">Максимум 128 символів</string>
+    <string name="field_error_password_no_digit">Додайте хоча б одну цифру</string>
+    <string name="field_error_password_no_special">Додайте спецсимвол, наприклад ! або ?</string>
+    <string name="field_error_password_rejected">Пароль надто простий, оберіть складніший</string>
+
+    <string name="error_too_many_register_title">Забагато спроб реєстрації</string>
+
+    <string name="placeholder_avatar">Створення аватара (наступний етап)</string>
+</resources>
