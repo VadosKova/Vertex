@@ -42,6 +42,11 @@ class RegisterRepositoryTest {
         assertEquals(RegisterError.Validation(emailTaken = true), failureOf(httpError(400, body)))
     }
 
+    @Test fun `email taken is detected in the Ukrainian server message too`() = runTest {
+        val body = """{"email":["Користувач з таким Email вже існує."]}"""
+        assertEquals(RegisterError.Validation(emailTaken = true), failureOf(httpError(400, body)))
+    }
+
     @Test fun `other email problems map to emailInvalid`() = runTest {
         val body = """{"email":["Enter a valid email address."]}"""
         assertEquals(RegisterError.Validation(emailInvalid = true), failureOf(httpError(400, body)))

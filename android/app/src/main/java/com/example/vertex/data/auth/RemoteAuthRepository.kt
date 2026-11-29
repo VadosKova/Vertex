@@ -67,11 +67,6 @@ internal fun HttpException.toRegisterError(): RegisterError = when (code()) {
 
 private fun HttpException.retryAfter(): Int? = response()?.headers()?.get("Retry-After")?.toIntOrNull()
 
-/**
- * DRF повертає помилки у вигляді {"email": ["..."], "username": ["..."], "password": ["..."]}.
- * Тексти сервера англійською, тому користувачу показуємо власні локалізовані повідомлення,
- * а з відповіді беремо лише ЯКІ поля відхилено. Єдиний виняток — "already exists" для e-mail.
- */
 private fun HttpException.parseValidationErrors(): RegisterError.Validation? = try {
     val body = response()?.errorBody()?.string() ?: return null
     val root = Json.parseToJsonElement(body).jsonObject
@@ -79,7 +74,10 @@ private fun HttpException.parseValidationErrors(): RegisterError.Validation? = t
         (root[key] as? JsonArray)?.map { (it as? JsonPrimitive)?.content.orEmpty() }.orEmpty()
 
     val email = messages("email")
-    val taken = email.any { it.contains("already exists", ignoreCase = true) }
+    val taken = email.any {
+        it.contains("already exists", ignoreCase = true) ||
+                it.contains("існує", ignoreCase = true)
+    }
     val result = RegisterError.Validation(
         emailTaken = taken,
         emailInvalid = email.isNotEmpty() && !taken,
