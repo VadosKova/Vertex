@@ -52,7 +52,10 @@ class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ("email", "username", "gender", "password", "language")
-        extra_kwargs = {"language": {"required": False}}
+        extra_kwargs = {
+            "language": {"required": False},
+            "email": {"validators": []},
+        }
 
     def validate_username(self, value):
         return clean_username(value)
