@@ -57,8 +57,6 @@ SIMPLE_JWT = {
 
 GOOGLE_OAUTH_CLIENT_IDS = [x for x in os.environ.get('GOOGLE_OAUTH_CLIENT_IDS', '').split(',') if x]
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-
 MEDIA_ROOT = BASE_DIR / 'media'
 FILE_ENCRYPTION_KEY = os.environ['FILE_ENCRYPTION_KEY']
 MAX_PHOTO_BYTES = 8 * 1024 * 1024
@@ -152,11 +150,24 @@ STATIC_URL = 'static/'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+if os.environ.get("EMAIL_HOST"):
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": os.environ["EMAIL_HOST"],
+                "port": int(os.environ.get("EMAIL_PORT", "587")),
+                "username": os.environ["EMAIL_HOST_USER"],
+                "password": os.environ["EMAIL_HOST_PASSWORD"],
+                "use_tls": True,
+                "timeout": 10,
+            },
+        },
+    }
+else:
+    MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
+
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Vertex <no-reply@vertex.app>")
 
 if 'test' in sys.argv:
     PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
