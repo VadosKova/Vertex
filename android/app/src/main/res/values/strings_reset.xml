@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forgot_title">Забули пароль?</string>
+    <string name="forgot_subtitle">Введіть вашу електронну пошту, і ми надішлемо вам 6-значний код відновлення</string>
+    <string name="forgot_button">НАДІСЛАТИ</string>
+    <string name="forgot_remember">Пам\'ятаєте пароль?</string>
+    <string name="forgot_login">Увійти</string>
+
+    <string name="otp_title">Введіть код підтвердження</string>
+    <string name="otp_subtitle">Ми надіслали 6-значний код на пошту %1$s</string>
+    <string name="otp_no_code">Не отримали код?</string>
+    <string name="otp_resend">Надіслати знову</string>
+    <string name="otp_button">ВІДНОВИТИ ПАРОЛЬ</string>
+
+    <string name="newpass_title">Створіть новий пароль</string>
+    <string name="newpass_subtitle">Ваш новий пароль має відрізнятися від попередньо використовуваного.</string>
+    <string name="newpass_field_new">Новий пароль</string>
+    <string name="newpass_field_confirm">Підтвердіть новий пароль</string>
+    <string name="newpass_rule_length">• Мінімум 8 символів</string>
+    <string name="newpass_rule_chars">• Принаймні одна цифра та спецсимвол</string>
+    <string name="newpass_button">ЗБЕРЕГТИ</string>
+
+    <string name="field_error_code_incomplete">Введіть усі 6 цифр коду</string>
+    <string name="field_error_code_invalid">Невірний або прострочений код</string>
+    <string name="field_error_password_same">Новий пароль має відрізнятися від поточного</string>
+    <string name="field_error_password_mismatch">Паролі не збігаються</string>
+
+    <string name="error_too_many_reset_title">Забагато запитів коду</string>
+
+    <string name="reset_success_toast">Пароль змінено. Увійдіть із новим паролем</string>
+    <string name="reset_session_expired_toast">Час сесії вичерпано. Почніть відновлення спочатку</string>
+</resources>

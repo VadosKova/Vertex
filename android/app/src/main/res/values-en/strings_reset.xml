@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forgot_title">Forgot password?</string>
+    <string name="forgot_subtitle">Enter your email and we will send you a 6-digit recovery code</string>
+    <string name="forgot_button">SEND</string>
+    <string name="forgot_remember">Remember your password?</string>
+    <string name="forgot_login">Sign in</string>
+
+    <string name="otp_title">Enter the verification code</string>
+    <string name="otp_subtitle">We sent a 6-digit code to %1$s</string>
+    <string name="otp_no_code">Didn\'t get a code?</string>
+    <string name="otp_resend">Resend</string>
+    <string name="otp_button">RESET PASSWORD</string>
+
+    <string name="newpass_title">Create a new password</string>
+    <string name="newpass_subtitle">Your new password must differ from the one you used before.</string>
+    <string name="newpass_field_new">New password</string>
+    <string name="newpass_field_confirm">Confirm new password</string>
+    <string name="newpass_rule_length">• At least 8 characters</string>
+    <string name="newpass_rule_chars">• At least one digit and one special character</string>
+    <string name="newpass_button">SAVE</string>
+
+    <string name="field_error_code_incomplete">Enter all 6 digits of the code</string>
+    <string name="field_error_code_invalid">Invalid or expired code</string>
+    <string name="field_error_password_same">The new password must differ from the current one</string>
+    <string name="field_error_password_mismatch">Passwords do not match</string>
+
+    <string name="error_too_many_reset_title">Too many code requests</string>
+
+    <string name="reset_success_toast">Password changed. Sign in with your new password</string>
+    <string name="reset_session_expired_toast">Session expired. Start the recovery again</string>
+</resources>
