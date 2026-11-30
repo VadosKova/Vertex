@@ -62,8 +62,6 @@ FILE_ENCRYPTION_KEY = os.environ['FILE_ENCRYPTION_KEY']
 MAX_PHOTO_BYTES = 8 * 1024 * 1024
 MAX_PHOTOS_PER_AVATAR = 3
 
-DEFAULT_FROM_EMAIL = 'Vertex <no-reply@vertex.app>'
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
