@@ -8,16 +8,23 @@ import com.example.vertex.core.network.ApiClient
 import com.example.vertex.core.security.KeystoreTokenCipher
 import com.example.vertex.data.auth.AuthApi
 import com.example.vertex.data.auth.RemoteAuthRepository
+import com.example.vertex.data.passwordreset.PasswordResetApi
+import com.example.vertex.data.passwordreset.RemotePasswordResetRepository
 import com.example.vertex.data.session.DataStoreSessionStorage
 import com.example.vertex.data.settings.DataStoreSettingsRepository
 import com.example.vertex.domain.repository.AuthRepository
+import com.example.vertex.domain.repository.PasswordResetRepository
 import com.example.vertex.domain.repository.SessionStorage
 import com.example.vertex.domain.repository.SettingsRepository
+import com.example.vertex.domain.usecase.ConfirmPasswordResetUseCase
 import com.example.vertex.domain.usecase.LoginUseCase
 import com.example.vertex.domain.usecase.ObserveThemeModeUseCase
 import com.example.vertex.domain.usecase.RegisterUseCase
+import com.example.vertex.domain.usecase.RequestPasswordResetUseCase
 import com.example.vertex.domain.usecase.SetThemeModeUseCase
+import com.example.vertex.domain.usecase.VerifyResetCodeUseCase
 import java.util.Locale
+import retrofit2.Retrofit
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_settings")
 private val Context.sessionDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_session")
@@ -31,18 +38,25 @@ class AppContainer(context: Context) {
     val observeThemeMode = ObserveThemeModeUseCase(settingsRepository)
     val setThemeMode = SetThemeModeUseCase(settingsRepository)
 
-    private val authApi: AuthApi by lazy {
-        ApiClient.createRetrofit(BuildConfig.API_BASE_URL).create(AuthApi::class.java)
-    }
+    private val retrofit: Retrofit by lazy { ApiClient.createRetrofit(BuildConfig.API_BASE_URL) }
     private val sessionStorage: SessionStorage by lazy {
         DataStoreSessionStorage(appContext.sessionDataStore, KeystoreTokenCipher())
     }
-    private val authRepository: AuthRepository by lazy { RemoteAuthRepository(authApi) }
 
+    private val authRepository: AuthRepository by lazy {
+        RemoteAuthRepository(retrofit.create(AuthApi::class.java))
+    }
     val loginUseCase: LoginUseCase by lazy { LoginUseCase(authRepository, sessionStorage) }
     val registerUseCase: RegisterUseCase by lazy {
         RegisterUseCase(authRepository, sessionStorage) {
             if (Locale.getDefault().language == "uk") "uk" else "en"
         }
     }
+
+    private val passwordResetRepository: PasswordResetRepository by lazy {
+        RemotePasswordResetRepository(retrofit.create(PasswordResetApi::class.java))
+    }
+    val requestPasswordResetUseCase by lazy { RequestPasswordResetUseCase(passwordResetRepository) }
+    val verifyResetCodeUseCase by lazy { VerifyResetCodeUseCase(passwordResetRepository) }
+    val confirmPasswordResetUseCase by lazy { ConfirmPasswordResetUseCase(passwordResetRepository) }
 }
