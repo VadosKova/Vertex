@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="google_error_no_account">Додайте обліковий запис Google на пристрої та спробуйте ще раз</string>
+    <string name="google_error_failed">Не вдалося увійти через Google. Спробуйте ще раз</string>
+    <string name="google_error_too_many">Забагато спроб. Спробуйте за хвилину</string>
+    <string name="google_error_not_configured">Вхід через Google тимчасово недоступний</string>
+    <string name="google_error_account_disabled">Цей обліковий запис вимкнено</string>
+</resources>
