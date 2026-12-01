@@ -65,6 +65,9 @@ fun VertexNavHost() {
                 onRegistered = {
                     navController.navigate(Routes.AVATAR_SETUP) { popUpTo(Routes.INTRO) { inclusive = true } }
                 },
+                onSignedIn = {
+                    navController.navigate(Routes.HOME) { popUpTo(Routes.INTRO) { inclusive = true } }
+                },
                 onBackClick = { navController.popBackStack() },
             )
         }
