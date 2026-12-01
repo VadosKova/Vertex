@@ -8,15 +8,21 @@ import com.example.vertex.core.network.ApiClient
 import com.example.vertex.core.security.KeystoreTokenCipher
 import com.example.vertex.data.auth.AuthApi
 import com.example.vertex.data.auth.RemoteAuthRepository
+import com.example.vertex.data.google.CredentialManagerGoogleTokenProvider
+import com.example.vertex.data.google.GoogleAuthApi
+import com.example.vertex.data.google.GoogleIdTokenProvider
+import com.example.vertex.data.google.RemoteGoogleAuthRepository
 import com.example.vertex.data.passwordreset.PasswordResetApi
 import com.example.vertex.data.passwordreset.RemotePasswordResetRepository
 import com.example.vertex.data.session.DataStoreSessionStorage
 import com.example.vertex.data.settings.DataStoreSettingsRepository
 import com.example.vertex.domain.repository.AuthRepository
+import com.example.vertex.domain.repository.GoogleAuthRepository
 import com.example.vertex.domain.repository.PasswordResetRepository
 import com.example.vertex.domain.repository.SessionStorage
 import com.example.vertex.domain.repository.SettingsRepository
 import com.example.vertex.domain.usecase.ConfirmPasswordResetUseCase
+import com.example.vertex.domain.usecase.GoogleSignInUseCase
 import com.example.vertex.domain.usecase.LoginUseCase
 import com.example.vertex.domain.usecase.ObserveThemeModeUseCase
 import com.example.vertex.domain.usecase.RegisterUseCase
@@ -51,6 +57,14 @@ class AppContainer(context: Context) {
         RegisterUseCase(authRepository, sessionStorage) {
             if (Locale.getDefault().language == "uk") "uk" else "en"
         }
+    }
+
+    private val googleAuthRepository: GoogleAuthRepository by lazy {
+        RemoteGoogleAuthRepository(retrofit.create(GoogleAuthApi::class.java))
+    }
+    val googleSignInUseCase: GoogleSignInUseCase by lazy { GoogleSignInUseCase(googleAuthRepository, sessionStorage) }
+    val googleIdTokenProvider: GoogleIdTokenProvider by lazy {
+        CredentialManagerGoogleTokenProvider(BuildConfig.GOOGLE_WEB_CLIENT_ID)
     }
 
     private val passwordResetRepository: PasswordResetRepository by lazy {
