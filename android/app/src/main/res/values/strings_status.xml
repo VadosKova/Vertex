@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_found_title">Сторінку не знайдено</string>
+    <string name="not_found_message">Схоже, цієї речі немає в нашій гардеробній. Можливо, посилання застаріло або сторінку було видалено.</string>
+    <string name="not_found_home">НА ГОЛОВНУ</string>
+    <string name="not_found_back">Повернутися назад</string>
+
+    <string name="no_network_title">Немає з\'єднання з інтернетом</string>
+    <string name="no_network_message">Перевірте Wi-Fi або мобільні дані. Ваші заміри та чернетки збережені на пристрої й нікуди не зникнуть.</string>
+    <string name="no_network_retry">СПРОБУВАТИ ЩЕ РАЗ</string>
+    <string name="no_network_offline">Продовжити офлайн</string>
+    <string name="no_network_still_offline">З\'єднання досі немає</string>
+</resources>

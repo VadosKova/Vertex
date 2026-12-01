@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_found_title">Page not found</string>
+    <string name="not_found_message">Looks like this item isn\'t in our wardrobe. The link may be outdated or the page was removed.</string>
+    <string name="not_found_home">GO HOME</string>
+    <string name="not_found_back">Go back</string>
+
+    <string name="no_network_title">No internet connection</string>
+    <string name="no_network_message">Check your Wi-Fi or mobile data. Your measurements and drafts are saved on this device and won\'t disappear.</string>
+    <string name="no_network_retry">TRY AGAIN</string>
+    <string name="no_network_offline">Continue offline</string>
+    <string name="no_network_still_offline">Still no connection</string>
+</resources>
