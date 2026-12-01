@@ -4,7 +4,9 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.vertex.core.network.AndroidConnectivityObserver
 import com.example.vertex.core.network.ApiClient
+import com.example.vertex.core.network.ConnectivityObserver
 import com.example.vertex.core.security.KeystoreTokenCipher
 import com.example.vertex.data.auth.AuthApi
 import com.example.vertex.data.auth.RemoteAuthRepository
@@ -44,6 +46,7 @@ class AppContainer(context: Context) {
     val observeThemeMode = ObserveThemeModeUseCase(settingsRepository)
     val setThemeMode = SetThemeModeUseCase(settingsRepository)
 
+    val connectivityObserver: ConnectivityObserver by lazy { AndroidConnectivityObserver(appContext) }
     private val retrofit: Retrofit by lazy { ApiClient.createRetrofit(BuildConfig.API_BASE_URL) }
     private val sessionStorage: SessionStorage by lazy {
         DataStoreSessionStorage(appContext.sessionDataStore, KeystoreTokenCipher())
