@@ -1,16 +1,19 @@
 package com.example.vertex.core.network
 
-import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 object ApiClient {
-    private val json = Json {
+    @OptIn(ExperimentalSerializationApi::class)
+    internal val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
+        explicitNulls = false
     }
 
     fun createRetrofit(baseUrl: String): Retrofit {
