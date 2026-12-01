@@ -67,36 +67,6 @@ object RegisterTestTags {
 }
 
 @Composable
-fun RegisterRoute(
-    onRegistered: () -> Unit,
-    onBackClick: () -> Unit,
-    viewModel: RegisterViewModel = viewModel(factory = RegisterViewModel.Factory),
-) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-
-    LaunchedEffect(viewModel) {
-        viewModel.events.collect { event ->
-            when (event) {
-                RegisterEvent.Registered -> onRegistered()
-            }
-        }
-    }
-
-    RegisterScreen(
-        state = state,
-        onUsernameChange = viewModel::onUsernameChange,
-        onEmailChange = viewModel::onEmailChange,
-        onPasswordChange = viewModel::onPasswordChange,
-        onGenderSelected = viewModel::onGenderSelected,
-        onTogglePasswordVisibility = viewModel::onTogglePasswordVisibility,
-        onSubmit = viewModel::onSubmit,
-        onBackClick = onBackClick,
-        onGoogleClick = { Toast.makeText(context, R.string.register_google_soon, Toast.LENGTH_SHORT).show() },
-    )
-}
-
-@Composable
 fun RegisterScreen(
     state: RegisterUiState,
     onUsernameChange: (String) -> Unit,
