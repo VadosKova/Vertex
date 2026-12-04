@@ -1,0 +1,652 @@
+[
+ {
+  "key": "shoulder_width",
+  "group": "torso",
+  "min": 30,
+  "max": 60,
+  "unit": "cm",
+  "step": 2,
+  "advanced": false,
+  "order": 1,
+  "hint": {
+   "uk": "Між кістковими точками плечей ззаду",
+   "en": "Between the shoulder bone points across the back"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо й розслабтеся.",
+    "Між кістковими точками плечей ззаду",
+    "Не стискайте стрічку, міряйте по прямій. Запишіть значення з точністю до 0,5 см."
+   ],
+   "en": [
+    "Stand straight and relax.",
+    "Between the shoulder bone points across the back",
+    "Do not press the tape; measure in a straight line. Record to the nearest 0.5 cm."
+   ]
+  }
+ },
+ {
+  "key": "chest_circumference",
+  "group": "torso",
+  "min": 60,
+  "max": 160,
+  "unit": "cm",
+  "step": 2,
+  "advanced": false,
+  "order": 2,
+  "hint": {
+   "uk": "По найвищих точках грудей, стрічка паралельна підлозі",
+   "en": "Over the fullest part of the chest, tape parallel to the floor"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "По найвищих точках грудей, стрічка паралельна підлозі",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Over the fullest part of the chest, tape parallel to the floor",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "underbust_circumference",
+  "group": "torso",
+  "min": 55,
+  "max": 140,
+  "unit": "cm",
+  "step": 2,
+  "advanced": false,
+  "order": 3,
+  "hint": {
+   "uk": "Одразу під грудьми",
+   "en": "Directly under the bust"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Одразу під грудьми",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Directly under the bust",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "waist_circumference",
+  "group": "torso",
+  "min": 45,
+  "max": 160,
+  "unit": "cm",
+  "step": 2,
+  "advanced": false,
+  "order": 4,
+  "hint": {
+   "uk": "У найвужчому місці тулуба",
+   "en": "At the narrowest part of the torso"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "У найвужчому місці тулуба",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "At the narrowest part of the torso",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "abdomen_circumference",
+  "group": "torso",
+  "min": 50,
+  "max": 170,
+  "unit": "cm",
+  "step": 2,
+  "advanced": false,
+  "order": 5,
+  "hint": {
+   "uk": "На рівні пупка / нижнього преса",
+   "en": "At navel level / lower abdomen"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "На рівні пупка / нижнього преса",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "At navel level / lower abdomen",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "neck_circumference",
+  "group": "head_neck",
+  "min": 28,
+  "max": 50,
+  "unit": "cm",
+  "step": 2,
+  "advanced": false,
+  "order": 6,
+  "hint": {
+   "uk": "Біля основи шиї, стрічка не тисне",
+   "en": "Around the base of the neck, tape not tight"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Біля основи шиї, стрічка не тисне",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Around the base of the neck, tape not tight",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "arm_length",
+  "group": "arms",
+  "min": 45,
+  "max": 80,
+  "unit": "cm",
+  "step": 2,
+  "advanced": false,
+  "order": 7,
+  "hint": {
+   "uk": "Від плечового суглоба до зап'ястя",
+   "en": "Shoulder joint to wrist"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, ноги разом, дивіться перед собою.",
+    "Від плечового суглоба до зап'ястя",
+    "Тримайте стрічку рівно, без провисання. Запишіть значення з точністю до 0,5 см."
+   ],
+   "en": [
+    "Stand straight, feet together, look ahead.",
+    "Shoulder joint to wrist",
+    "Keep the tape straight, without sagging. Record to the nearest 0.5 cm."
+   ]
+  }
+ },
+ {
+  "key": "bicep_relaxed",
+  "group": "arms",
+  "min": 18,
+  "max": 50,
+  "unit": "cm",
+  "step": 2,
+  "advanced": false,
+  "order": 8,
+  "hint": {
+   "uk": "Найширше місце плеча, рука розслаблена",
+   "en": "Widest part of the upper arm, relaxed"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Найширше місце плеча, рука розслаблена",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Widest part of the upper arm, relaxed",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "hip_circumference",
+  "group": "lower",
+  "min": 70,
+  "max": 170,
+  "unit": "cm",
+  "step": 3,
+  "advanced": false,
+  "order": 9,
+  "hint": {
+   "uk": "По найвипнутіших точках сідниць",
+   "en": "Over the fullest part of the buttocks"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "По найвипнутіших точках сідниць",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Over the fullest part of the buttocks",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "inseam",
+  "group": "lower",
+  "min": 55,
+  "max": 100,
+  "unit": "cm",
+  "step": 3,
+  "advanced": false,
+  "order": 10,
+  "hint": {
+   "uk": "Внутрішній шов: від паху до кісточки",
+   "en": "Crotch to ankle bone"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, ноги разом, дивіться перед собою.",
+    "Внутрішній шов: від паху до кісточки",
+    "Тримайте стрічку рівно, без провисання. Запишіть значення з точністю до 0,5 см."
+   ],
+   "en": [
+    "Stand straight, feet together, look ahead.",
+    "Crotch to ankle bone",
+    "Keep the tape straight, without sagging. Record to the nearest 0.5 cm."
+   ]
+  }
+ },
+ {
+  "key": "thigh_circumference",
+  "group": "lower",
+  "min": 35,
+  "max": 95,
+  "unit": "cm",
+  "step": 3,
+  "advanced": false,
+  "order": 11,
+  "hint": {
+   "uk": "У верхній третині стегна",
+   "en": "Upper third of the thigh"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "У верхній третині стегна",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Upper third of the thigh",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "knee_circumference",
+  "group": "lower",
+  "min": 25,
+  "max": 55,
+  "unit": "cm",
+  "step": 3,
+  "advanced": false,
+  "order": 12,
+  "hint": {
+   "uk": "Навколо коліна",
+   "en": "Around the knee"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Навколо коліна",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Around the knee",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "calf_circumference",
+  "group": "lower",
+  "min": 25,
+  "max": 60,
+  "unit": "cm",
+  "step": 3,
+  "advanced": false,
+  "order": 13,
+  "hint": {
+   "uk": "Найширше місце литки",
+   "en": "Widest part of the calf"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Найширше місце литки",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Widest part of the calf",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "foot_size_eu",
+  "group": "foot",
+  "min": 34,
+  "max": 50,
+  "unit": "EU",
+  "step": 3,
+  "advanced": false,
+  "order": 14,
+  "hint": {
+   "uk": "Розмір на взутті (EU), або за довжиною стопи",
+   "en": "Size on your shoe (EU), or from your foot length"
+  },
+  "steps": {
+   "uk": [
+    "Зніміть взуття й станьте на рівну поверхню.",
+    "Скористайтеся розміром (EU) на вашому взутті. Якщо його не знаєте, виміряйте довжину стопи.",
+    "Для півтора розміру між двома оберіть більший. Значення з вказаного діапазону."
+   ],
+   "en": [
+    "Take off your shoes and stand on a flat surface.",
+    "Use the EU size on your shoes. If you do not know it, measure your foot length instead.",
+    "Between two sizes, choose the bigger one. Values are limited to the allowed range."
+   ]
+  }
+ },
+ {
+  "key": "bicep_flexed",
+  "group": "arms",
+  "min": 20,
+  "max": 55,
+  "unit": "cm",
+  "step": 2,
+  "advanced": true,
+  "order": 15,
+  "hint": {
+   "uk": "Те саме з напруженим біцепсом",
+   "en": "Same with the biceps flexed"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Те саме з напруженим біцепсом",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Same with the biceps flexed",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "forearm_circumference",
+  "group": "arms",
+  "min": 17,
+  "max": 40,
+  "unit": "cm",
+  "step": 2,
+  "advanced": true,
+  "order": 16,
+  "hint": {
+   "uk": "Найширше місце передпліччя",
+   "en": "Widest part of the forearm"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Найширше місце передпліччя",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Widest part of the forearm",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "wrist_circumference",
+  "group": "arms",
+  "min": 10,
+  "max": 24,
+  "unit": "cm",
+  "step": 2,
+  "advanced": true,
+  "order": 17,
+  "hint": {
+   "uk": "Над кісточкою зап'ястя",
+   "en": "Just above the wrist bone"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Над кісточкою зап'ястя",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Just above the wrist bone",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "torso_length",
+  "group": "torso",
+  "min": 30,
+  "max": 60,
+  "unit": "cm",
+  "step": 2,
+  "advanced": true,
+  "order": 18,
+  "hint": {
+   "uk": "Від сьомого шийного хребця до талії",
+   "en": "C7 vertebra to the waist"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, ноги разом, дивіться перед собою.",
+    "Від сьомого шийного хребця до талії",
+    "Тримайте стрічку рівно, без провисання. Запишіть значення з точністю до 0,5 см."
+   ],
+   "en": [
+    "Stand straight, feet together, look ahead.",
+    "C7 vertebra to the waist",
+    "Keep the tape straight, without sagging. Record to the nearest 0.5 cm."
+   ]
+  }
+ },
+ {
+  "key": "head_circumference",
+  "group": "head_neck",
+  "min": 48,
+  "max": 66,
+  "unit": "cm",
+  "step": 2,
+  "advanced": true,
+  "order": 19,
+  "hint": {
+   "uk": "Стрічка по лобі над бровами та навколо потилиці",
+   "en": "Tape across the forehead above the brows and around the back of the head"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Стрічка по лобі над бровами та навколо потилиці",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Tape across the forehead above the brows and around the back of the head",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "face_length",
+  "group": "head_neck",
+  "min": 15,
+  "max": 27,
+  "unit": "cm",
+  "step": 2,
+  "advanced": true,
+  "order": 20,
+  "hint": {
+   "uk": "Від лінії росту волосся до підборіддя",
+   "en": "Hairline to chin"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, ноги разом, дивіться перед собою.",
+    "Від лінії росту волосся до підборіддя",
+    "Тримайте стрічку рівно, без провисання. Запишіть значення з точністю до 0,5 см."
+   ],
+   "en": [
+    "Stand straight, feet together, look ahead.",
+    "Hairline to chin",
+    "Keep the tape straight, without sagging. Record to the nearest 0.5 cm."
+   ]
+  }
+ },
+ {
+  "key": "face_width",
+  "group": "head_neck",
+  "min": 10,
+  "max": 18,
+  "unit": "cm",
+  "step": 2,
+  "advanced": true,
+  "order": 21,
+  "hint": {
+   "uk": "Між виличними кістками",
+   "en": "Between the cheekbones"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо й розслабтеся.",
+    "Між виличними кістками",
+    "Не стискайте стрічку, міряйте по прямій. Запишіть значення з точністю до 0,5 см."
+   ],
+   "en": [
+    "Stand straight and relax.",
+    "Between the cheekbones",
+    "Do not press the tape; measure in a straight line. Record to the nearest 0.5 cm."
+   ]
+  }
+ },
+ {
+  "key": "outseam",
+  "group": "lower",
+  "min": 80,
+  "max": 130,
+  "unit": "cm",
+  "step": 3,
+  "advanced": true,
+  "order": 22,
+  "hint": {
+   "uk": "Зовнішній шов: від талії до підлоги",
+   "en": "Waist to floor along the outer leg"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, ноги разом, дивіться перед собою.",
+    "Зовнішній шов: від талії до підлоги",
+    "Тримайте стрічку рівно, без провисання. Запишіть значення з точністю до 0,5 см."
+   ],
+   "en": [
+    "Stand straight, feet together, look ahead.",
+    "Waist to floor along the outer leg",
+    "Keep the tape straight, without sagging. Record to the nearest 0.5 cm."
+   ]
+  }
+ },
+ {
+  "key": "ankle_circumference",
+  "group": "lower",
+  "min": 15,
+  "max": 35,
+  "unit": "cm",
+  "step": 3,
+  "advanced": true,
+  "order": 23,
+  "hint": {
+   "uk": "Над кісточкою",
+   "en": "Just above the ankle bone"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, розслабте м'язи й дихайте спокійно.",
+    "Над кісточкою",
+    "Стрічка прилягає щільно, але не стискає. Зніміть значення на видиху."
+   ],
+   "en": [
+    "Stand straight, relax and breathe calmly.",
+    "Just above the ankle bone",
+    "The tape should be snug, not tight. Read the value as you exhale."
+   ]
+  }
+ },
+ {
+  "key": "foot_length",
+  "group": "foot",
+  "min": 20,
+  "max": 33,
+  "unit": "cm",
+  "step": 3,
+  "advanced": true,
+  "order": 24,
+  "hint": {
+   "uk": "Від п'яти до найдовшого пальця",
+   "en": "Heel to the longest toe"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо, ноги разом, дивіться перед собою.",
+    "Від п'яти до найдовшого пальця",
+    "Тримайте стрічку рівно, без провисання. Запишіть значення з точністю до 0,5 см."
+   ],
+   "en": [
+    "Stand straight, feet together, look ahead.",
+    "Heel to the longest toe",
+    "Keep the tape straight, without sagging. Record to the nearest 0.5 cm."
+   ]
+  }
+ },
+ {
+  "key": "foot_width",
+  "group": "foot",
+  "min": 7,
+  "max": 14,
+  "unit": "cm",
+  "step": 3,
+  "advanced": true,
+  "order": 25,
+  "hint": {
+   "uk": "У найширшому місці стопи",
+   "en": "Widest part of the foot"
+  },
+  "steps": {
+   "uk": [
+    "Станьте прямо й розслабтеся.",
+    "У найширшому місці стопи",
+    "Не стискайте стрічку, міряйте по прямій. Запишіть значення з точністю до 0,5 см."
+   ],
+   "en": [
+    "Stand straight and relax.",
+    "Widest part of the foot",
+    "Do not press the tape; measure in a straight line. Record to the nearest 0.5 cm."
+   ]
+  }
+ }
+]
