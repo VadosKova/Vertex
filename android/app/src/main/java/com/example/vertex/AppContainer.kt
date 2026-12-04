@@ -6,19 +6,32 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.vertex.core.network.AndroidConnectivityObserver
 import com.example.vertex.core.network.ApiClient
+import com.example.vertex.core.network.AuthInterceptor
 import com.example.vertex.core.network.ConnectivityObserver
+import com.example.vertex.core.network.RetrofitTokenRefresher
+import com.example.vertex.core.network.SessionTokenStore
+import com.example.vertex.core.network.TokenAuthenticator
+import com.example.vertex.core.network.TokenRefreshApi
 import com.example.vertex.core.security.KeystoreTokenCipher
 import com.example.vertex.data.auth.AuthApi
 import com.example.vertex.data.auth.RemoteAuthRepository
+import com.example.vertex.data.draft.AvatarDraftApi
+import com.example.vertex.data.draft.AvatarDraftRepositoryImpl
+import com.example.vertex.data.draft.DataStoreAvatarDraftStore
 import com.example.vertex.data.google.CredentialManagerGoogleTokenProvider
 import com.example.vertex.data.google.GoogleAuthApi
 import com.example.vertex.data.google.GoogleIdTokenProvider
 import com.example.vertex.data.google.RemoteGoogleAuthRepository
+import com.example.vertex.data.measurements.CachingMeasurementSpecRepository
+import com.example.vertex.data.measurements.DataStoreMeasurementSpecCache
+import com.example.vertex.data.measurements.MeasurementApi
 import com.example.vertex.data.passwordreset.PasswordResetApi
 import com.example.vertex.data.passwordreset.RemotePasswordResetRepository
 import com.example.vertex.data.session.DataStoreSessionStorage
 import com.example.vertex.data.settings.DataStoreSettingsRepository
 import com.example.vertex.domain.repository.AuthRepository
+import com.example.vertex.domain.repository.AvatarDraftRepository
+import com.example.vertex.domain.repository.MeasurementSpecRepository
 import com.example.vertex.domain.repository.GoogleAuthRepository
 import com.example.vertex.domain.repository.PasswordResetRepository
 import com.example.vertex.domain.repository.SessionStorage
@@ -36,6 +49,7 @@ import retrofit2.Retrofit
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_settings")
 private val Context.sessionDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_session")
+private val Context.avatarDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_avatar")
 
 
 class AppContainer(context: Context) {
@@ -50,6 +64,16 @@ class AppContainer(context: Context) {
     private val retrofit: Retrofit by lazy { ApiClient.createRetrofit(BuildConfig.API_BASE_URL) }
     private val sessionStorage: SessionStorage by lazy {
         DataStoreSessionStorage(appContext.sessionDataStore, KeystoreTokenCipher())
+    }
+
+    private val authRetrofit: Retrofit by lazy {
+        val tokens = SessionTokenStore(sessionStorage)
+        val refresher = RetrofitTokenRefresher(retrofit.create(TokenRefreshApi::class.java))
+        val client = ApiClient.createClient {
+            addInterceptor(AuthInterceptor(tokens))
+            authenticator(TokenAuthenticator(tokens, refresher))
+        }
+        ApiClient.createRetrofit(BuildConfig.API_BASE_URL, client)
     }
 
     private val authRepository: AuthRepository by lazy {
@@ -76,4 +100,16 @@ class AppContainer(context: Context) {
     val requestPasswordResetUseCase by lazy { RequestPasswordResetUseCase(passwordResetRepository) }
     val verifyResetCodeUseCase by lazy { VerifyResetCodeUseCase(passwordResetRepository) }
     val confirmPasswordResetUseCase by lazy { ConfirmPasswordResetUseCase(passwordResetRepository) }
+    val measurementSpecRepository: MeasurementSpecRepository by lazy {
+        CachingMeasurementSpecRepository(
+            api = retrofit.create(MeasurementApi::class.java),
+            cache = DataStoreMeasurementSpecCache(appContext.avatarDataStore),
+        )
+    }
+    val avatarDraftRepository: AvatarDraftRepository by lazy {
+        AvatarDraftRepositoryImpl(
+            store = DataStoreAvatarDraftStore(appContext.avatarDataStore),
+            api = authRetrofit.create(AvatarDraftApi::class.java),
+        )
+    }
 }
