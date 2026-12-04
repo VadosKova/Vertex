@@ -16,16 +16,18 @@ object ApiClient {
         explicitNulls = false
     }
 
-    fun createRetrofit(baseUrl: String): Retrofit {
-        val client = OkHttpClient.Builder()
+    fun createClient(configure: OkHttpClient.Builder.() -> Unit = {}): OkHttpClient =
+        OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .writeTimeout(20, TimeUnit.SECONDS)
+            .apply(configure)
             .build()
-        return Retrofit.Builder()
+
+    fun createRetrofit(baseUrl: String, client: OkHttpClient = createClient()): Retrofit =
+        Retrofit.Builder()
             .baseUrl(baseUrl)
             .client(client)
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
-    }
 }
