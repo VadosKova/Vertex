@@ -28,11 +28,6 @@ import androidx.compose.ui.unit.sp
 import com.example.vertex.core.designsystem.theme.Outfit
 import com.example.vertex.core.designsystem.theme.VertexTheme
 
-/**
- * OTP з Figma: [length] клітинок 56dp / радіус 12, проміжок 10dp.
- * Усередині ОДНЕ приховане текстове поле: так працюють вставка з буфера, видалення
- * і клавіатура без окремої логіки фокуса для кожної клітинки.
- */
 @Composable
 fun OtpInput(
     value: String,
@@ -57,7 +52,7 @@ fun OtpInput(
         decorationBox = { innerTextField ->
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 repeat(length) { index ->
-                    val active = index <= value.length && index < length // заповнені + поточна
+                    val active = index <= value.length && index < length
                     val borderColor = when {
                         isError -> colors.error
                         active -> colors.primary
@@ -81,7 +76,6 @@ fun OtpInput(
                     }
                 }
             }
-            // Справжнє поле потрібне системі для вводу, але на екрані його не видно.
             Box(Modifier.size(1.dp).alpha(0f)) { innerTextField() }
         },
     )
