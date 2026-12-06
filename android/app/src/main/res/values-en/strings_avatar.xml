@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wizard_step_counter">Step %1$d of 4</string>
+    <string name="wizard_percent">%1$d%%</string>
+    <string name="wizard_next">NEXT</string>
+
+    <string name="step1_title">General parameters</string>
+    <string name="step1_subtitle">Enter the basic data about your build</string>
+    <string name="field_height">Height</string>
+    <string name="field_weight">Weight</string>
+    <string name="field_age">Age</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_years">yrs</string>
+    <string name="unit_eu">EU</string>
+    <string name="body_type_label">Body type</string>
+    <string name="body_ectomorph">Ectomorph</string>
+    <string name="body_ectomorph_caption">Slim</string>
+    <string name="body_mesomorph">Mesomorph</string>
+    <string name="body_mesomorph_caption">Athletic</string>
+    <string name="body_endomorph">Endomorph</string>
+    <string name="body_endomorph_caption">Solid</string>
+
+    <string name="step2_title">Torso and arms</string>
+    <string name="step2_subtitle">Enter your shoulder, chest and arm measurements</string>
+    <string name="step3_title">Legs and feet</string>
+    <string name="step3_subtitle">Hips, legs and shoe size</string>
+    <string name="step4_placeholder">Face photo (next stage)</string>
+
+    <string name="advanced_title">Additional measurements</string>
+    <string name="advanced_count">+%1$d</string>
+    <string name="tape_banner_title">Measure snugly, without pulling the tape</string>
+    <string name="tape_banner_text">Tap ⓘ next to a field to see exactly where to measure</string>
+    <string name="required_hint">Fill in the required measurements: %1$s</string>
+    <string name="info_cd">Where to measure: %1$s</string>
+    <string name="slider_cd">%1$s, slider</string>
+
+    <string name="issue_required">Fill in this field</string>
+    <string name="issue_range">Enter a value between %1$s and %2$s %3$s</string>
+    <string name="issue_bmi">Unusual height-to-weight ratio. Please check the values</string>
+    <string name="issue_relation_not_greater">“%1$s” cannot exceed “%2$s”</string>
+    <string name="issue_relation_shorter">“%1$s” must be smaller than “%2$s”</string>
+
+    <string name="help_title">How to measure: %1$s</string>
+    <string name="help_subtitle_counter">Step %1$d of 4 • measurement %2$d of %3$d</string>
+    <string name="help_subtitle_simple">Step %1$d of 4</string>
+    <string name="help_got_it">GOT IT</string>
+
+    <string name="draft_title">Continue from your draft?</string>
+    <string name="draft_message">We saved your measurements automatically when the app was closed. Continue where you left off?</string>
+    <string name="draft_saved">Saved %1$s • step %2$d of 4</string>
+    <string name="draft_today">today at %1$s</string>
+    <string name="draft_yesterday">yesterday at %1$s</string>
+    <string name="draft_on_date">%1$s at %2$s</string>
+    <string name="draft_continue">CONTINUE</string>
+    <string name="draft_restart">START OVER</string>
+
+    <string name="wizard_load_error_title">Couldn\'t load the parameters</string>
+    <string name="wizard_load_error_hint">Check your connection and try again</string>
+    <string name="wizard_retry">RETRY</string>
+
+    <string name="measure_shoulder_width">Shoulder width</string>
+    <string name="measure_chest">Chest</string>
+    <string name="measure_underbust">Underbust</string>
+    <string name="measure_waist">Waist</string>
+    <string name="measure_abdomen">Abdomen</string>
+    <string name="measure_neck">Neck</string>
+    <string name="measure_arm_length">Arm length</string>
+    <string name="measure_bicep_relaxed">Bicep (relaxed)</string>
+    <string name="measure_hip">Hips</string>
+    <string name="measure_inseam">Inseam</string>
+    <string name="measure_thigh">Thigh</string>
+    <string name="measure_knee">Knee</string>
+    <string name="measure_calf">Calf</string>
+    <string name="measure_foot_size">Shoe size</string>
+    <string name="measure_bicep_flexed">Bicep (flexed)</string>
+    <string name="measure_forearm">Forearm</string>
+    <string name="measure_wrist">Wrist</string>
+    <string name="measure_torso_length">Torso length</string>
+    <string name="measure_head">Head</string>
+    <string name="measure_face_length">Face length</string>
+    <string name="measure_face_width">Face width</string>
+    <string name="measure_outseam">Outseam</string>
+    <string name="measure_ankle">Ankle</string>
+    <string name="measure_foot_length">Foot length</string>
+    <string name="measure_foot_width">Foot width</string>
+</resources>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wizard_step_counter">Крок %1$d з 4</string>
+    <string name="wizard_percent">%1$d%%</string>
+    <string name="wizard_next">ДАЛІ</string>
+
+    <string name="step1_title">Загальні параметри</string>
+    <string name="step1_subtitle">Вкажіть базові дані вашої статури</string>
+    <string name="field_height">Зріст</string>
+    <string name="field_weight">Вага</string>
+    <string name="field_age">Вік</string>
+    <string name="unit_cm">см</string>
+    <string name="unit_kg">кг</string>
+    <string name="unit_years">р.</string>
+    <string name="unit_eu">EU</string>
+    <string name="body_type_label">Тип статури</string>
+    <string name="body_ectomorph">Ектоморф</string>
+    <string name="body_ectomorph_caption">Худорлявий</string>
+    <string name="body_mesomorph">Мезоморф</string>
+    <string name="body_mesomorph_caption">Спортивний</string>
+    <string name="body_endomorph">Ендоморф</string>
+    <string name="body_endomorph_caption">Щільний</string>
+
+    <string name="step2_title">Тулуб та руки</string>
+    <string name="step2_subtitle">Введіть параметри плечей, грудей і рук</string>
+    <string name="step3_title">Ноги та стопи</string>
+    <string name="step3_subtitle">Параметри тазу, ніг та розмір взуття</string>
+    <string name="step4_placeholder">Фото обличчя (наступний етап)</string>
+
+    <string name="advanced_title">Додаткові виміри</string>
+    <string name="advanced_count">+%1$d</string>
+    <string name="tape_banner_title">Міряйте стрічкою щільно, без натягу</string>
+    <string name="tape_banner_text">Натисніть ⓘ біля параметра, щоб побачити, де саме міряти</string>
+    <string name="required_hint">Заповніть обов\'язкові виміри: %1$s</string>
+    <string name="info_cd">Де міряти: %1$s</string>
+    <string name="slider_cd">%1$s, слайдер</string>
+
+    <string name="issue_required">Заповніть це поле</string>
+    <string name="issue_range">Введіть значення від %1$s до %2$s %3$s</string>
+    <string name="issue_bmi">Незвичне співвідношення зросту та ваги. Перевірте значення</string>
+    <string name="issue_relation_not_greater">«%1$s» не може перевищувати «%2$s»</string>
+    <string name="issue_relation_shorter">«%1$s» має бути меншим за «%2$s»</string>
+
+    <string name="help_title">Як виміряти: %1$s</string>
+    <string name="help_subtitle_counter">Крок %1$d з 4 • вимір %2$d з %3$d</string>
+    <string name="help_subtitle_simple">Крок %1$d з 4</string>
+    <string name="help_got_it">ЗРОЗУМІЛО</string>
+
+    <string name="draft_title">Продовжити з чернетки?</string>
+    <string name="draft_message">Ми автоматично зберегли ваші заміри, коли застосунок було закрито. Продовжимо з того місця, де ви зупинились?</string>
+    <string name="draft_saved">Збережено %1$s • крок %2$d з 4</string>
+    <string name="draft_today">сьогодні о %1$s</string>
+    <string name="draft_yesterday">вчора о %1$s</string>
+    <string name="draft_on_date">%1$s о %2$s</string>
+    <string name="draft_continue">ПРОДОВЖИТИ</string>
+    <string name="draft_restart">ПОЧАТИ ЗНОВУ</string>
+
+    <string name="wizard_load_error_title">Не вдалося завантажити параметри</string>
+    <string name="wizard_load_error_hint">Перевірте з\'єднання та спробуйте ще раз</string>
+    <string name="wizard_retry">ПОВТОРИТИ</string>
+
+    <string name="measure_shoulder_width">Ширина плечей</string>
+    <string name="measure_chest">Обхват грудей</string>
+    <string name="measure_underbust">Обхват під грудьми</string>
+    <string name="measure_waist">Обхват талії</string>
+    <string name="measure_abdomen">Обхват живота</string>
+    <string name="measure_neck">Обхват шиї</string>
+    <string name="measure_arm_length">Довжина руки</string>
+    <string name="measure_bicep_relaxed">Біцепс (спокій)</string>
+    <string name="measure_hip">Обхват стегон</string>
+    <string name="measure_inseam">Довжина ніг (внутр.)</string>
+    <string name="measure_thigh">Обхват стегна</string>
+    <string name="measure_knee">Обхват коліна</string>
+    <string name="measure_calf">Обхват литки</string>
+    <string name="measure_foot_size">Розмір стопи</string>
+    <string name="measure_bicep_flexed">Біцепс (напруга)</string>
+    <string name="measure_forearm">Обхват передпліччя</string>
+    <string name="measure_wrist">Обхват зап\'ястя</string>
+    <string name="measure_torso_length">Довжина тулуба</string>
+    <string name="measure_head">Обхват голови</string>
+    <string name="measure_face_length">Довжина обличчя</string>
+    <string name="measure_face_width">Ширина обличчя</string>
+    <string name="measure_outseam">Довжина ніг (зовн.)</string>
+    <string name="measure_ankle">Обхват щиколотки</string>
+    <string name="measure_foot_length">Довжина стопи</string>
+    <string name="measure_foot_width">Ширина стопи</string>
+</resources>

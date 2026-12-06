@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="draft_saved_unknown">Saved • step %1$d of 4</string>
+</resources>
