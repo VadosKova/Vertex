@@ -57,7 +57,7 @@ class DraftTimeLabelTest {
     }
 
     @Test fun `older drafts show a date`() {
-        assertEquals(DraftTimeLabel.OnDate("Dec 4", "12:40"), DraftTimeLabel.of(saved, at(9, 9), zone, loc))
+        assertEquals(DraftTimeLabel.OnDate("4 Dec", "12:40"), DraftTimeLabel.of(saved, at(9, 9), zone, loc))
     }
 
     @Test fun `unknown time`() {
