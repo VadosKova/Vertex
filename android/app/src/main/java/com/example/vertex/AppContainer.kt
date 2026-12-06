@@ -51,7 +51,6 @@ private val Context.settingsDataStore: DataStore<Preferences> by preferencesData
 private val Context.sessionDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_session")
 private val Context.avatarDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_avatar")
 
-
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
 
@@ -62,7 +61,7 @@ class AppContainer(context: Context) {
 
     val connectivityObserver: ConnectivityObserver by lazy { AndroidConnectivityObserver(appContext) }
     private val retrofit: Retrofit by lazy { ApiClient.createRetrofit(BuildConfig.API_BASE_URL) }
-    private val sessionStorage: SessionStorage by lazy {
+    val sessionStorage: SessionStorage by lazy {
         DataStoreSessionStorage(appContext.sessionDataStore, KeystoreTokenCipher())
     }
 
