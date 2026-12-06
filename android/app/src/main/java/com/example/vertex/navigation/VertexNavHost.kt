@@ -22,6 +22,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.vertex.R
 import com.example.vertex.core.network.ConnectivityViewModel
+import com.example.vertex.feature.avatar.wizard.AvatarWizardRoute
 import com.example.vertex.feature.intro.IntroRoute
 import com.example.vertex.feature.login.LoginRoute
 import com.example.vertex.feature.passwordreset.ForgotRoute
@@ -41,7 +42,6 @@ object Routes {
     const val NOT_FOUND = "not_found"
     const val NO_NETWORK = "no_network"
 
-    // Відновлення пароля: вкладений граф із трьох екранів і спільним ViewModel
     const val RESET_GRAPH = "reset"
     const val FORGOT = "forgot"
     const val OTP = "reset_otp"
@@ -51,8 +51,6 @@ object Routes {
 @Composable
 fun VertexNavHost() {
     val navController = rememberNavController()
-    // Один екземпляр на весь застосунок: його використовують і «шлюз» (показати/сховати екран),
-    // і сам екран «Немає з'єднання» (кнопки). Якщо створити окремо в кожному місці, стани розійдуться.
     val connectivity: ConnectivityViewModel = viewModel(factory = ConnectivityViewModel.Factory)
     ConnectivityGate(navController, connectivity)
 
@@ -79,7 +77,6 @@ fun VertexNavHost() {
                 onRegistered = {
                     navController.navigate(Routes.AVATAR_SETUP) { popUpTo(Routes.INTRO) { inclusive = true } }
                 },
-                // Існуючий користувач, що увійшов через Google, одразу потрапляє на головний екран
                 onSignedIn = {
                     navController.navigate(Routes.HOME) { popUpTo(Routes.INTRO) { inclusive = true } }
                 },
@@ -104,7 +101,6 @@ fun VertexNavHost() {
             }
             composable(Routes.NEW_PASSWORD) { entry ->
                 val viewModel = entry.resetViewModel(navController)
-                // Код уже використано: «Назад» повертає на початок потоку, а не на екран коду.
                 BackHandler {
                     viewModel.restart()
                     navController.popBackStack(Routes.FORGOT, inclusive = false)
@@ -129,17 +125,11 @@ fun VertexNavHost() {
             NoNetworkRoute(viewModel = connectivity)
         }
 
-        // Заглушки — замінимо на реальні екрани на наступних етапах.
         composable(Routes.HOME) { Placeholder(R.string.placeholder_home) }
-        composable(Routes.AVATAR_SETUP) { Placeholder(R.string.placeholder_avatar) }
+        composable(Routes.AVATAR_SETUP) { AvatarWizardRoute() }
     }
 }
 
-/**
- * Показує екран «Немає з'єднання» поверх поточного, коли мережі немає довше за поріг,
- * і прибирає його, щойно мережа повернулась або користувач обрав «Продовжити офлайн».
- * На Intro екран не показується: цьому екрану мережа не потрібна.
- */
 @Composable
 private fun ConnectivityGate(navController: NavController, connectivity: ConnectivityViewModel) {
     val showNoNetwork by connectivity.showNoNetwork.collectAsStateWithLifecycle()
@@ -154,10 +144,8 @@ private fun ConnectivityGate(navController: NavController, connectivity: Connect
     }
 }
 
-/** Для екранів, що отримали «не знайдено» (наприклад, 404 від сервера на видалений товар). */
 fun NavController.navigateToNotFound() = navigate(Routes.NOT_FOUND) { launchSingleTop = true }
 
-/** ViewModel належить графу відновлення, тому спільний для Forgot, OTP і NewPassword. */
 @Composable
 private fun NavBackStackEntry.resetViewModel(navController: NavController): PasswordResetViewModel {
     val graphEntry = remember(this) { navController.getBackStackEntry(Routes.RESET_GRAPH) }
