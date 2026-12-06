@@ -53,8 +53,8 @@ fun VertexPrimaryButton(
     Box(
         modifier = modifier
             .height(56.dp)
-            .alpha(if (enabled) 1f else 0.5f)
-            .dropShadow(color = extra.buttonShadow, offsetY = 8.dp, blur = 12.dp, cornerRadius = 28.dp)
+            .alpha(if (enabled) 1f else 0.45f)
+            .then(if (enabled) Modifier.dropShadow(color = extra.buttonShadow, offsetY = 8.dp, blur = 12.dp, cornerRadius = 28.dp) else Modifier)
             .clip(shape)
             .background(if (pressed && clickable) extra.primaryVariant else MaterialTheme.colorScheme.primary)
             .clickable(

@@ -15,15 +15,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.vertex.R
 import com.example.vertex.core.designsystem.theme.VertexTheme
 
 @Composable
-fun VertexBackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun VertexBackButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 44.dp) {
     Box(
         modifier = modifier
-            .size(44.dp)
+            .size(size)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surface)
             .border(1.dp, VertexTheme.extraColors.borderSubtle, CircleShape)
@@ -34,7 +35,7 @@ fun VertexBackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             painter = painterResource(R.drawable.ic_arrow_back),
             contentDescription = stringResource(R.string.action_back),
             tint = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.size(22.dp),
+            modifier = Modifier.size(size / 2),
         )
     }
 }
