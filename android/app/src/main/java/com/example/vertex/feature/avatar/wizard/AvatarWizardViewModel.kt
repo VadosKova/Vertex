@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.vertex.VertexApp
+import com.example.vertex.core.util.AppLanguage
 import com.example.vertex.domain.model.ApiError
 import com.example.vertex.domain.model.ApiResult
 import com.example.vertex.domain.model.AvatarDraft
@@ -15,7 +16,6 @@ import com.example.vertex.domain.repository.AvatarDraftRepository
 import com.example.vertex.domain.repository.MeasurementSpecRepository
 import com.example.vertex.domain.repository.SessionStorage
 import com.example.vertex.domain.validation.GeneralField
-import java.util.Locale
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -148,12 +148,14 @@ class AvatarWizardViewModel(
         _state.update { it.copy(draft = it.draft.copy(currentStep = it.step + 1)) }
         flush()
     }
+
     fun onBack() {
         if (_state.value.step <= 1) return
         userEdited = true
         _state.update { it.copy(draft = it.draft.copy(currentStep = it.step - 1)) }
         flush()
     }
+
     fun flush() {
         if (!userEdited) return
         val draft = _state.value.draft
@@ -186,7 +188,7 @@ class AvatarWizardViewModel(
                     specRepository = container.measurementSpecRepository,
                     draftRepository = container.avatarDraftRepository,
                     sessionStorage = container.sessionStorage,
-                    language = if (Locale.getDefault().language == "uk") "uk" else "en",
+                    language = AppLanguage.fromSystem(),
                 )
             }
         }
