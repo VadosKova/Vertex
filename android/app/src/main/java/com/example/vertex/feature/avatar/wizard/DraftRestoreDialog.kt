@@ -28,6 +28,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.vertex.R
 import com.example.vertex.core.designsystem.component.VertexPrimaryButton
+import com.example.vertex.core.util.AppLanguage
 import com.example.vertex.core.designsystem.component.VertexSecondaryButton
 
 private val SuccessGreen = Color(0xFF16A34A)
@@ -39,7 +40,7 @@ fun DraftRestoreDialog(
     onContinue: () -> Unit,
     onRestart: () -> Unit,
 ) {
-    val label = remember(savedAtMillis) { DraftTimeLabel.of(savedAtMillis, System.currentTimeMillis()) }
+    val label = remember(savedAtMillis) { DraftTimeLabel.of(savedAtMillis, System.currentTimeMillis(), locale = AppLanguage.locale()) }
     val saved = when (label) {
         DraftTimeLabel.Unknown -> stringResource(R.string.draft_saved_unknown, step)
         is DraftTimeLabel.Today -> stringResource(R.string.draft_saved, stringResource(R.string.draft_today, label.time), step)
