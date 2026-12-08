@@ -29,6 +29,8 @@ import com.example.vertex.feature.passwordreset.ForgotRoute
 import com.example.vertex.feature.passwordreset.NewPasswordRoute
 import com.example.vertex.feature.passwordreset.OtpRoute
 import com.example.vertex.feature.passwordreset.PasswordResetViewModel
+import com.example.vertex.domain.model.StartDestination
+import com.example.vertex.feature.postauth.PostAuthRoute
 import com.example.vertex.feature.register.RegisterRoute
 import com.example.vertex.feature.status.NoNetworkRoute
 import com.example.vertex.feature.status.NotFoundRoute
@@ -39,6 +41,7 @@ object Routes {
     const val REGISTER = "register"
     const val HOME = "home"
     const val AVATAR_SETUP = "avatar_setup"
+    const val POST_AUTH = "post_auth"
     const val NOT_FOUND = "not_found"
     const val NO_NETWORK = "no_network"
 
@@ -49,12 +52,17 @@ object Routes {
 }
 
 @Composable
-fun VertexNavHost() {
+fun VertexNavHost(startDestination: StartDestination) {
     val navController = rememberNavController()
     val connectivity: ConnectivityViewModel = viewModel(factory = ConnectivityViewModel.Factory)
     ConnectivityGate(navController, connectivity)
 
-    NavHost(navController = navController, startDestination = Routes.INTRO) {
+    val start = when (startDestination) {
+        StartDestination.INTRO -> Routes.INTRO
+        StartDestination.POST_AUTH -> Routes.POST_AUTH
+    }
+
+    NavHost(navController = navController, startDestination = start) {
         composable(Routes.INTRO) {
             IntroRoute(
                 onStartClick = { navController.navigate(Routes.REGISTER) },
@@ -64,7 +72,7 @@ fun VertexNavHost() {
         composable(Routes.LOGIN) {
             LoginRoute(
                 onLoggedIn = {
-                    navController.navigate(Routes.HOME) { popUpTo(Routes.INTRO) { inclusive = true } }
+                    navController.navigate(Routes.POST_AUTH) { popUpTo(Routes.INTRO) { inclusive = true } }
                 },
                 onForgotPasswordClick = { navController.navigate(Routes.RESET_GRAPH) },
                 onRegisterClick = {
@@ -78,7 +86,7 @@ fun VertexNavHost() {
                     navController.navigate(Routes.AVATAR_SETUP) { popUpTo(Routes.INTRO) { inclusive = true } }
                 },
                 onSignedIn = {
-                    navController.navigate(Routes.HOME) { popUpTo(Routes.INTRO) { inclusive = true } }
+                    navController.navigate(Routes.POST_AUTH) { popUpTo(Routes.INTRO) { inclusive = true } }
                 },
                 onBackClick = { navController.popBackStack() },
             )
@@ -123,6 +131,18 @@ fun VertexNavHost() {
         }
         composable(Routes.NO_NETWORK) {
             NoNetworkRoute(viewModel = connectivity)
+        }
+
+        composable(Routes.POST_AUTH) {
+            PostAuthRoute(
+                onHome = { navController.navigate(Routes.HOME) { popUpTo(Routes.POST_AUTH) { inclusive = true } } },
+                onAvatarSetup = {
+                    navController.navigate(Routes.AVATAR_SETUP) { popUpTo(Routes.POST_AUTH) { inclusive = true } }
+                },
+                onSessionExpired = {
+                    navController.navigate(Routes.INTRO) { popUpTo(Routes.POST_AUTH) { inclusive = true } }
+                },
+            )
         }
 
         composable(Routes.HOME) { Placeholder(R.string.placeholder_home) }
