@@ -23,10 +23,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
-        splash.setKeepOnScreenCondition { viewModel.themeMode.value == null }
+        splash.setKeepOnScreenCondition { viewModel.themeMode.value == null || viewModel.startDestination.value == null }
 
         setContent {
             val mode by viewModel.themeMode.collectAsStateWithLifecycle()
+            val start by viewModel.startDestination.collectAsStateWithLifecycle()
             val darkTheme = (mode ?: ThemeMode.DEFAULT).isDark(isSystemInDarkTheme())
 
             DisposableEffect(darkTheme) {
@@ -38,7 +39,7 @@ class MainActivity : ComponentActivity() {
             }
 
             VertexTheme(darkTheme = darkTheme) {
-                VertexNavHost()
+                start?.let { VertexNavHost(startDestination = it) }
             }
         }
     }

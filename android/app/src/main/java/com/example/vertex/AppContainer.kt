@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.vertex.core.network.AndroidConnectivityObserver
 import com.example.vertex.core.network.ApiClient
+import com.example.vertex.core.util.AppLanguage
 import com.example.vertex.core.network.AuthInterceptor
 import com.example.vertex.core.network.ConnectivityObserver
 import com.example.vertex.core.network.RetrofitTokenRefresher
@@ -15,6 +16,8 @@ import com.example.vertex.core.network.TokenRefreshApi
 import com.example.vertex.core.security.KeystoreTokenCipher
 import com.example.vertex.data.auth.AuthApi
 import com.example.vertex.data.auth.RemoteAuthRepository
+import com.example.vertex.data.avatar.AvatarRepositoryImpl
+import com.example.vertex.data.avatar.AvatarsApi
 import com.example.vertex.data.draft.AvatarDraftApi
 import com.example.vertex.data.draft.AvatarDraftRepositoryImpl
 import com.example.vertex.data.draft.DataStoreAvatarDraftStore
@@ -30,6 +33,7 @@ import com.example.vertex.data.passwordreset.RemotePasswordResetRepository
 import com.example.vertex.data.session.DataStoreSessionStorage
 import com.example.vertex.data.settings.DataStoreSettingsRepository
 import com.example.vertex.domain.repository.AuthRepository
+import com.example.vertex.domain.repository.AvatarRepository
 import com.example.vertex.domain.repository.AvatarDraftRepository
 import com.example.vertex.domain.repository.MeasurementSpecRepository
 import com.example.vertex.domain.repository.GoogleAuthRepository
@@ -41,10 +45,11 @@ import com.example.vertex.domain.usecase.GoogleSignInUseCase
 import com.example.vertex.domain.usecase.LoginUseCase
 import com.example.vertex.domain.usecase.ObserveThemeModeUseCase
 import com.example.vertex.domain.usecase.RegisterUseCase
+import com.example.vertex.domain.usecase.ResolvePostAuthDestinationUseCase
+import com.example.vertex.domain.usecase.ResolveStartDestinationUseCase
 import com.example.vertex.domain.usecase.RequestPasswordResetUseCase
 import com.example.vertex.domain.usecase.SetThemeModeUseCase
 import com.example.vertex.domain.usecase.VerifyResetCodeUseCase
-import java.util.Locale
 import retrofit2.Retrofit
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "vertex_settings")
@@ -80,9 +85,7 @@ class AppContainer(context: Context) {
     }
     val loginUseCase: LoginUseCase by lazy { LoginUseCase(authRepository, sessionStorage) }
     val registerUseCase: RegisterUseCase by lazy {
-        RegisterUseCase(authRepository, sessionStorage) {
-            if (Locale.getDefault().language == "uk") "uk" else "en"
-        }
+        RegisterUseCase(authRepository, sessionStorage) { AppLanguage.fromSystem() }
     }
 
     private val googleAuthRepository: GoogleAuthRepository by lazy {
@@ -110,5 +113,13 @@ class AppContainer(context: Context) {
             store = DataStoreAvatarDraftStore(appContext.avatarDataStore),
             api = authRetrofit.create(AvatarDraftApi::class.java),
         )
+    }
+
+    val resolveStartDestination: ResolveStartDestinationUseCase by lazy { ResolveStartDestinationUseCase(sessionStorage) }
+    private val avatarRepository: AvatarRepository by lazy {
+        AvatarRepositoryImpl(authRetrofit.create(AvatarsApi::class.java))
+    }
+    val resolvePostAuthDestination: ResolvePostAuthDestinationUseCase by lazy {
+        ResolvePostAuthDestinationUseCase(avatarRepository)
     }
 }
