@@ -2,6 +2,7 @@ package com.example.vertex.data.session
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -33,6 +34,7 @@ class DataStoreSessionStorage(
             it[USERNAME] = session.user.username
             it[GENDER] = session.user.gender
             it[LANGUAGE] = session.user.language
+            it[REMEMBER_ME] = session.rememberMe
         }
     }
 
@@ -55,6 +57,7 @@ class DataStoreSessionStorage(
                     gender = this[GENDER].orEmpty(),
                     language = this[LANGUAGE] ?: "uk",
                 ),
+                rememberMe = this[REMEMBER_ME] ?: true,
             )
         } catch (e: Exception) {
             null
@@ -69,5 +72,6 @@ class DataStoreSessionStorage(
         val USERNAME = stringPreferencesKey("username")
         val GENDER = stringPreferencesKey("gender")
         val LANGUAGE = stringPreferencesKey("language")
+        val REMEMBER_ME = booleanPreferencesKey("remember_me")
     }
 }
