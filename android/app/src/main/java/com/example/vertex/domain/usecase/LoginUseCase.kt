@@ -14,7 +14,7 @@ class LoginUseCase(
             password = password,
             rememberMe = rememberMe,
         )
-        if (result is LoginResult.Success) sessionStorage.save(result.session)
+        if (result is LoginResult.Success) sessionStorage.save(result.session.copy(rememberMe = rememberMe))
         return result
     }
 }
