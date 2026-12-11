@@ -12,8 +12,12 @@ import com.example.vertex.domain.model.ApiResult
 import com.example.vertex.domain.model.AvatarDraft
 import com.example.vertex.domain.model.BodyType
 import com.example.vertex.domain.model.Gender
+import com.example.vertex.domain.model.PhotoKind
+import com.example.vertex.domain.model.PhotoPrepareResult
+import com.example.vertex.domain.model.PhotoSlot
 import com.example.vertex.domain.repository.AvatarDraftRepository
 import com.example.vertex.domain.repository.MeasurementSpecRepository
+import com.example.vertex.domain.repository.PhotoProcessor
 import com.example.vertex.domain.repository.SessionStorage
 import com.example.vertex.domain.validation.GeneralField
 import kotlinx.coroutines.FlowPreview
@@ -36,6 +40,7 @@ class AvatarWizardViewModel(
     private val draftRepository: AvatarDraftRepository,
     private val sessionStorage: SessionStorage,
     private val language: String,
+    private val photoProcessor: PhotoProcessor = PhotoProcessor.Unavailable,
     private val autosaveDelayMs: Long = 400,
     private val remoteSyncDelayMs: Long = 3_000,
 ) : ViewModel() {
@@ -91,9 +96,11 @@ class AvatarWizardViewModel(
         val restored = restorable.draft.let { d ->
             if (d.gender == null) d.copy(gender = sessionGender ?: Gender.MALE) else d
         }
+        val checked = restored.copy(photoPaths = restored.photoPaths.filterValues(photoProcessor::exists))
         _state.update {
             it.copy(
-                draft = restored,
+                draft = checked,
+                photoSlots = checked.photoPaths.mapValues { (_, path) -> PhotoSlot.Accepted(path) },
                 restorePrompt = null,
                 touched = restored.measurements.keys + touchedGeneral(restored),
             )
@@ -129,6 +136,37 @@ class AvatarWizardViewModel(
             )
         }
     }
+
+    fun onPhotoSelected(kind: PhotoKind, uri: String) {
+        if (_state.value.photoSlots[kind] is PhotoSlot.Processing) return
+        setSlot(kind, PhotoSlot.Processing)
+        viewModelScope.launch {
+            val previous = _state.value.draft.photoPaths[kind]
+            when (val result = photoProcessor.prepare(uri, kind)) {
+                is PhotoPrepareResult.Accepted -> {
+                    edit(null) { it.copy(photoPaths = it.photoPaths + (kind to result.path)) }
+                    setSlot(kind, PhotoSlot.Accepted(result.path))
+                }
+                is PhotoPrepareResult.Rejected -> {
+                    edit(null) { it.copy(photoPaths = it.photoPaths - kind) }
+                    setSlot(kind, PhotoSlot.Rejected(result.issues, result.previewPath))
+                }
+            }
+            if (previous != null && previous != _state.value.draft.photoPaths[kind]) photoProcessor.delete(previous)
+        }
+    }
+
+    fun onPhotoRemove(kind: PhotoKind) {
+        val path = _state.value.draft.photoPaths[kind]
+        val slot = _state.value.photoSlots[kind]
+        edit(null) { it.copy(photoPaths = it.photoPaths - kind) }
+        _state.update { it.copy(photoSlots = it.photoSlots - kind) }
+        path?.let(photoProcessor::delete)
+        (slot as? PhotoSlot.Rejected)?.previewPath?.let(photoProcessor::delete)
+    }
+
+    private fun setSlot(kind: PhotoKind, slot: PhotoSlot) =
+        _state.update { it.copy(photoSlots = it.photoSlots + (kind to slot)) }
 
     fun onToggleAdvanced(step: Int) = _state.update {
         it.copy(advancedOpen = if (step in it.advancedOpen) it.advancedOpen - step else it.advancedOpen + step)
@@ -189,6 +227,7 @@ class AvatarWizardViewModel(
                     draftRepository = container.avatarDraftRepository,
                     sessionStorage = container.sessionStorage,
                     language = AppLanguage.fromSystem(),
+                    photoProcessor = container.photoProcessor,
                 )
             }
         }

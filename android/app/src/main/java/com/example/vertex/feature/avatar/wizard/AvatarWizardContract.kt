@@ -3,6 +3,8 @@ package com.example.vertex.feature.avatar.wizard
 import com.example.vertex.domain.model.ApiError
 import com.example.vertex.domain.model.AvatarDraft
 import com.example.vertex.domain.model.Gender
+import com.example.vertex.domain.model.PhotoKind
+import com.example.vertex.domain.model.PhotoSlot
 import com.example.vertex.domain.model.MeasurementSpec
 import com.example.vertex.domain.repository.RestorableDraft
 import com.example.vertex.domain.validation.AvatarValidator
@@ -25,13 +27,16 @@ data class AvatarWizardUiState(
     val touched: Set<String> = emptySet(),
     val restorePrompt: RestorableDraft? = null,
     val helpFieldKey: String? = null,
+    val photoSlots: Map<PhotoKind, PhotoSlot> = emptyMap(),
 ) {
     val step: Int get() = draft.currentStep
 
     fun stepIssues(step: Int = this.step): Map<String, Issue> =
         spec?.let { AvatarValidator.validateStep(it, draft, step).issues } ?: emptyMap()
 
-    fun canProceed(step: Int = this.step): Boolean = spec != null && stepIssues(step).isEmpty()
+    fun canProceed(step: Int = this.step): Boolean =
+        spec != null && stepIssues(step).isEmpty() &&
+            !(step == WIZARD_STEPS && photoSlots.values.any { it is PhotoSlot.Processing })
 
     fun visibleIssues(step: Int = this.step): Map<String, Issue> =
         stepIssues(step).filter { (key, issue) ->
