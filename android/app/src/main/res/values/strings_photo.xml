@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="step4_title">Фото обличчя</string>
+    <string name="step4_subtitle">Для побудови текстури шкіри та FaceMesh</string>
+
+    <string name="photo_front_title">ФАС (Обов\'язково)</string>
+    <string name="photo_front_hint">Погляд прямо, рівне світло, без окулярів</string>
+    <string name="photo_front_checking">Перевіряємо фото…</string>
+    <string name="photo_front_accepted_title">ФАС • фото прийнято</string>
+    <string name="photo_front_accepted_hint">Різкість і освітленість у нормі</string>
+    <string name="photo_front_rejected_title">ФАС • не пройшло перевірку</string>
+    <string name="photo_left_title">ПРОФІЛЬ ЛІВОРУЧ</string>
+    <string name="photo_right_title">ПРОФІЛЬ ПРАВОРУЧ</string>
+    <string name="photo_optional">Опційно</string>
+    <string name="photo_added">Додано</string>
+    <string name="photo_rejected_short">Не пройшло перевірку</string>
+    <string name="photo_camera">Камера</string>
+    <string name="photo_gallery">Галерея</string>
+    <string name="photo_remove_cd">Видалити фото</string>
+    <string name="photo_preview_cd">Фото: %1$s</string>
+
+    <string name="photo_issue_short_too_small">Замале</string>
+    <string name="photo_issue_short_blurry">Різкість нижче норми</string>
+    <string name="photo_issue_short_too_dark">Освітленість нижче норми</string>
+    <string name="photo_issue_short_too_bright">Забагато світла</string>
+    <string name="photo_issue_short_unsupported">Не вдалося прочитати</string>
+
+    <string name="photo_issue_blurry">Зображення розмите. Тримайте телефон нерухомо.</string>
+    <string name="photo_issue_too_dark">Зображення надто темне. Зробіть нове при рівному денному світлі.</string>
+    <string name="photo_issue_too_bright">Зображення надто світле. Уникайте прямого світла в кадрі.</string>
+    <string name="photo_issue_too_small">Зображення замале. Оберіть фото щонайменше 480×480 пікселів.</string>
+    <string name="photo_issue_unsupported">Не вдалося прочитати зображення. Оберіть фото у форматі JPEG або PNG.</string>
+
+    <string name="photo_banner_title">Фото захищені</string>
+    <string name="photo_banner_text">Ми шифруємо їх на сервері й використовуємо лише для побудови текстури</string>
+    <string name="photo_banner_error_title">Не вдалося прийняти фото</string>
+
+    <string name="photo_generate">ЗГЕНЕРУВАТИ АВАТАР</string>
+    <string name="photo_generate_soon">Генерацію аватара додамо в наступному етапі</string>
+    <string name="photo_camera_unavailable">Камера недоступна на цьому пристрої</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="step4_title">Face photo</string>
+    <string name="step4_subtitle">Used to build your skin texture and FaceMesh</string>
+
+    <string name="photo_front_title">FRONT (Required)</string>
+    <string name="photo_front_hint">Look straight ahead, even light, no glasses</string>
+    <string name="photo_front_checking">Checking the photo…</string>
+    <string name="photo_front_accepted_title">FRONT • photo accepted</string>
+    <string name="photo_front_accepted_hint">Sharpness and lighting are fine</string>
+    <string name="photo_front_rejected_title">FRONT • failed the check</string>
+    <string name="photo_left_title">LEFT PROFILE</string>
+    <string name="photo_right_title">RIGHT PROFILE</string>
+    <string name="photo_optional">Optional</string>
+    <string name="photo_added">Added</string>
+    <string name="photo_rejected_short">Failed the check</string>
+    <string name="photo_camera">Camera</string>
+    <string name="photo_gallery">Gallery</string>
+    <string name="photo_remove_cd">Remove photo</string>
+    <string name="photo_preview_cd">Photo: %1$s</string>
+
+    <string name="photo_issue_short_too_small">Too small</string>
+    <string name="photo_issue_short_blurry">Sharpness below normal</string>
+    <string name="photo_issue_short_too_dark">Lighting below normal</string>
+    <string name="photo_issue_short_too_bright">Too much light</string>
+    <string name="photo_issue_short_unsupported">Couldn\'t read it</string>
+
+    <string name="photo_issue_blurry">The image is blurry. Hold your phone steady.</string>
+    <string name="photo_issue_too_dark">The image is too dark. Retake it in even daylight.</string>
+    <string name="photo_issue_too_bright">The image is too bright. Avoid direct light in the frame.</string>
+    <string name="photo_issue_too_small">The image is too small. Choose a photo of at least 480×480 pixels.</string>
+    <string name="photo_issue_unsupported">Couldn\'t read the image. Choose a JPEG or PNG photo.</string>
+
+    <string name="photo_banner_title">Your photos are protected</string>
+    <string name="photo_banner_text">We encrypt them on the server and use them only to build your texture</string>
+    <string name="photo_banner_error_title">Couldn\'t accept the photo</string>
+
+    <string name="photo_generate">GENERATE AVATAR</string>
+    <string name="photo_generate_soon">Avatar generation is coming in the next stage</string>
+    <string name="photo_camera_unavailable">No camera is available on this device</string>
+</resources>
