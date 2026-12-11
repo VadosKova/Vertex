@@ -30,10 +30,15 @@ import com.example.vertex.data.measurements.DataStoreMeasurementSpecCache
 import com.example.vertex.data.measurements.MeasurementApi
 import com.example.vertex.data.passwordreset.PasswordResetApi
 import com.example.vertex.data.passwordreset.RemotePasswordResetRepository
+import com.example.vertex.data.photo.AndroidPhotoProcessor
+import com.example.vertex.data.photo.AvatarPhotoApi
+import com.example.vertex.data.photo.AvatarPhotoRepositoryImpl
 import com.example.vertex.data.session.DataStoreSessionStorage
 import com.example.vertex.data.settings.DataStoreSettingsRepository
 import com.example.vertex.domain.repository.AuthRepository
+import com.example.vertex.domain.repository.AvatarPhotoRepository
 import com.example.vertex.domain.repository.AvatarRepository
+import com.example.vertex.domain.repository.PhotoProcessor
 import com.example.vertex.domain.repository.AvatarDraftRepository
 import com.example.vertex.domain.repository.MeasurementSpecRepository
 import com.example.vertex.domain.repository.GoogleAuthRepository
@@ -121,5 +126,10 @@ class AppContainer(context: Context) {
     }
     val resolvePostAuthDestination: ResolvePostAuthDestinationUseCase by lazy {
         ResolvePostAuthDestinationUseCase(avatarRepository)
+    }
+
+    val photoProcessor: PhotoProcessor by lazy { AndroidPhotoProcessor(appContext) }
+    val avatarPhotoRepository: AvatarPhotoRepository by lazy {
+        AvatarPhotoRepositoryImpl(authRetrofit.create(AvatarPhotoApi::class.java))
     }
 }
