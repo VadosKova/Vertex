@@ -42,7 +42,10 @@ class AvatarPhotoRepositoryTest {
     }
     private val repo = AvatarPhotoRepositoryImpl(api)
 
-    private fun photo(): String = tmp.newFile("front.jpg").apply { writeBytes(byteArrayOf(1, 2, 3)) }.absolutePath
+    private var photoCounter = 0
+
+    private fun photo(): String =
+        tmp.newFile("front_${photoCounter++}.jpg").apply { writeBytes(byteArrayOf(1, 2, 3)) }.absolutePath
 
     private fun http(code: Int, body: String): HttpException {
         val raw = okhttp3.Response.Builder().code(code).message("x").protocol(Protocol.HTTP_1_1)
