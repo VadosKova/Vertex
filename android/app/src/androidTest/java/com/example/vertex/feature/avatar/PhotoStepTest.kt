@@ -60,7 +60,8 @@ class PhotoStepTest {
 
     @Test fun empty_showsAllCardsAndDisabledGenerate() {
         show(state())
-        listOf(R.string.step4_title, R.string.photo_front_title, R.string.photo_front_hint, R.string.photo_left_title,
+        rule.onNodeWithText(str(R.string.step4_title)).assertIsDisplayed()
+        listOf(R.string.photo_front_title, R.string.photo_front_hint, R.string.photo_left_title,
             R.string.photo_right_title, R.string.photo_banner_title)
             .forEach { rule.onNodeWithText(str(it)).performScrollTo().assertIsDisplayed() }
         rule.onNodeWithText(str(R.string.wizard_step_counter, 4)).assertIsDisplayed()
