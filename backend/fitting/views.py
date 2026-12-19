@@ -9,6 +9,7 @@ from avatars.models import Avatar
 from catalog.views import visible_products
 
 from .engine import evaluate_product, evaluate_size, recommend_size
+from .morph import morph_weights
 from .models import TryOnItem, TryOnSession
 from . import serializers as s
 
@@ -57,7 +58,8 @@ class EvaluateView(APIView):
                      for r in evaluate_product(product, avatar.full_measurements()[0], lang)]
         return Response({"product_id": product.pk, "avatar_id": str(avatar.pk), "estimated_fields":
                          avatar.full_measurements()[1], "approximate": product.size_chart_source == "default",
-                         "recommended": recommended, "result": result, "sizes": all_sizes})
+                         "recommended": recommended, "result": result, "sizes": all_sizes,
+                         "morph": morph_weights(product.category.slug, avatar.gender, result["zones"])})
 
 
 def serialize_session(session, lang):
@@ -74,7 +76,9 @@ def serialize_session(session, lang):
                       "currency": product.currency, "size": item.size_label,
                       "recommended_size": rec["label"] if rec else None, "visible": item.visible,
                       "layer": item.layer, "garment_model_url": product.garment_model_url,
-                      "approximate": product.size_chart_source == "default", "fit": evaluation})
+                      "approximate": product.size_chart_source == "default", "fit": evaluation,
+                      "morph": morph_weights(product.category.slug, session.avatar.gender, evaluation["zones"])
+                      if evaluation else None})
     return {"id": str(session.pk), "avatar_id": str(session.avatar_id), "layers_limit": max_layers(),
             "layers_count": len(items), "visible_count": sum(1 for i in items if i["visible"]), "items": items}
 

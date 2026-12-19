@@ -1,3 +1,5 @@
+import math
+
 from catalog.models import ZONES
 
 LOOSE_LIMIT_CM = 6.0
@@ -29,6 +31,15 @@ def evaluate_zone(zone, value, lo, hi, stretch):
         return {"zone": zone, "status": "perfect", "delta_cm": 0.0, "intensity": 0.0, "penalty": 0.0}
     return {"zone": zone, "status": "loose", "delta_cm": round(slack, 1),
             "intensity": round(min(1.0, slack / LOOSE_LIMIT_CM), 2), "penalty": slack}
+
+
+CIRC_ZONES = {"chest", "waist", "hips"}
+FIT_ALLOWANCE_CM = {"slim": 2.0, "regular": 6.0, "loose": 14.0}
+
+
+def radial_ease_cm(value, hi, fit_type="regular"):
+    allowance = FIT_ALLOWANCE_CM.get(fit_type, FIT_ALLOWANCE_CM["regular"])
+    return max(0.0, round((hi + allowance - value) / (2 * math.pi), 2))
 
 
 NOT_FITTING_CAP = 79
@@ -108,13 +119,17 @@ def build_verdict(label, zones, lang="uk"):
 
 
 def evaluate_size(size, measurements, stretch, lang="uk"):
+    fit_type = getattr(getattr(size, "product", None), "fit_type", "regular")
     zones = []
     for zone, key in ZONES.items():
         rng = size.range(zone)
         value = measurements.get(key)
         if rng is None or value is None:
             continue
-        zones.append(evaluate_zone(zone, value, rng[0], rng[1], stretch if zone in STRETCH_ZONES else 0.0))
+        item = evaluate_zone(zone, value, rng[0], rng[1], stretch if zone in STRETCH_ZONES else 0.0)
+        if zone in CIRC_ZONES:
+            item["ease_cm"] = radial_ease_cm(value, rng[1], fit_type)
+        zones.append(item)
     score = sum(WEIGHTS[z["zone"]] * z["penalty"] for z in zones)
     fits = bool(zones) and all(z["status"] != "tight" for z in zones) and not any(
         z["status"] == "loose" and z["delta_cm"] > LOOSE_LIMIT_CM for z in zones)
