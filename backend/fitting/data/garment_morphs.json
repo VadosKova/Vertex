@@ -1,0 +1,76 @@
+{
+ "note": "Радіальний запас (см) базової форми M у зоні-драйвері та зсуви цілей blendShape XS і 6XL. Вага цілі = delta / delta_цілі.",
+ "zone_bands_of_height": {
+  "chest": [
+   0.68,
+   0.76
+  ],
+  "waist": [
+   0.58,
+   0.66
+  ],
+  "hips": [
+   0.48,
+   0.56
+  ],
+  "shoulders": [
+   0.76,
+   0.82
+  ],
+  "sleeve": [
+   0.7,
+   0.82
+  ]
+ },
+ "garments": {
+  "tee_female": {
+   "driver_zone": "chest",
+   "base_ease_cm": 1.2,
+   "delta_xs_cm": -0.89,
+   "delta_6xl_cm": 6.49,
+   "height_cm": 170
+  },
+  "hoodie_female": {
+   "driver_zone": "chest",
+   "base_ease_cm": 2.8,
+   "delta_xs_cm": -2.14,
+   "delta_6xl_cm": 7.47,
+   "height_cm": 170
+  },
+  "jeans_female": {
+   "driver_zone": "hips",
+   "base_ease_cm": 2.06,
+   "delta_xs_cm": -1.23,
+   "delta_6xl_cm": 4.3,
+   "height_cm": 170
+  },
+  "dress_female": {
+   "driver_zone": "chest",
+   "base_ease_cm": 0.99,
+   "delta_xs_cm": -0.68,
+   "delta_6xl_cm": 6.48,
+   "height_cm": 170
+  },
+  "tee_male": {
+   "driver_zone": "chest",
+   "base_ease_cm": 1.21,
+   "delta_xs_cm": -0.91,
+   "delta_6xl_cm": 6.58,
+   "height_cm": 180
+  },
+  "hoodie_male": {
+   "driver_zone": "chest",
+   "base_ease_cm": 2.82,
+   "delta_xs_cm": -2.17,
+   "delta_6xl_cm": 7.6,
+   "height_cm": 180
+  },
+  "jeans_male": {
+   "driver_zone": "hips",
+   "base_ease_cm": 1.98,
+   "delta_xs_cm": -1.17,
+   "delta_6xl_cm": 3.87,
+   "height_cm": 180
+  }
+ }
+}
