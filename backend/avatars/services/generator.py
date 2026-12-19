@@ -18,8 +18,8 @@ STAGES = [("body_analysis", 5), ("face_mesh", 25), ("body_mesh", 50), ("skin_tex
 STAGE_KEYS = [k for k, _ in STAGES]
 
 REFERENCE = {
-    "male": {"chest": 0.55, "waist": 0.46, "hips": 0.55, "shoulders": 0.259},
-    "female": {"chest": 0.52, "waist": 0.40, "hips": 0.57, "shoulders": 0.230},
+    "male": {"chest": 0.55, "waist": 0.41, "hips": 0.55, "shoulders": 0.259},
+    "female": {"chest": 0.52, "waist": 0.385, "hips": 0.57, "shoulders": 0.230},
 }
 MORPH_KEYS = {"chest": "chest_circumference", "waist": "waist_circumference",
               "hips": "hip_circumference", "shoulders": "shoulder_width"}
