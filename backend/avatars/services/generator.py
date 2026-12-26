@@ -10,6 +10,7 @@ from django.utils.module_loading import import_string
 
 from ..models import Avatar
 from .glb import build_placeholder_glb
+from .template import build_avatar_glb, template_available
 
 log = logging.getLogger(__name__)
 _executor = ThreadPoolExecutor(max_workers=2)
@@ -18,8 +19,8 @@ STAGES = [("body_analysis", 5), ("face_mesh", 25), ("body_mesh", 50), ("skin_tex
 STAGE_KEYS = [k for k, _ in STAGES]
 
 REFERENCE = {
-    "male": {"chest": 0.55, "waist": 0.41, "hips": 0.55, "shoulders": 0.259},
-    "female": {"chest": 0.52, "waist": 0.385, "hips": 0.57, "shoulders": 0.230},
+    "male": {"chest": 0.55, "waist": 0.46, "hips": 0.55, "shoulders": 0.259},
+    "female": {"chest": 0.52, "waist": 0.40, "hips": 0.57, "shoulders": 0.230},
 }
 MORPH_KEYS = {"chest": "chest_circumference", "waist": "waist_circumference",
               "hips": "hip_circumference", "shoulders": "shoulder_width"}
@@ -76,9 +77,12 @@ def run_generation(avatar_id, run):
 
         stage = "body_mesh"
         _enter(avatar_id, run, stage, 50)
-        glb = build_placeholder_glb(
-            avatar.height_cm / 100, full["shoulder_width"] / 100 * 1.6, full["chest_circumference"] / 100 / 3.14 * 1.2,
-            extras={"morph": params, "skin_rgb": face_data.get("skin_rgb")})
+        if template_available(avatar.gender):
+            glb = build_avatar_glb(avatar.gender, params, face_data.get("skin_rgb"))
+        else:
+            glb = build_placeholder_glb(
+                avatar.height_cm / 100, full["shoulder_width"] / 100 * 1.6, full["chest_circumference"] / 100 / 3.14 * 1.2,
+                extras={"morph": params, "skin_rgb": face_data.get("skin_rgb")})
 
         stage = "skin_texture"
         _enter(avatar_id, run, stage, 75)
