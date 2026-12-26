@@ -174,7 +174,6 @@ class DraftTests(BaseTest):
         self.assertIsNone(self.client.get(reverse("avatar-draft")).data["payload"])
 
 
-# --photos--
 import io
 import shutil
 import tempfile
@@ -366,7 +365,6 @@ class PhotoTests(BaseTest):
                 photo.file.open("rb")
 
 
-# --3D generation--
 import json
 import struct
 
@@ -382,7 +380,8 @@ def read_glb(data: bytes):
     return (magic, version, length), doc, (jtype, btype), data[off + 8:off + 8 + blen]
 
 
-@override_settings(MEDIA_ROOT=_TMP, FILE_ENCRYPTION_KEY=Fernet.generate_key().decode(), AVATAR_GENERATION_EAGER=True)
+@override_settings(MEDIA_ROOT=_TMP, FILE_ENCRYPTION_KEY=Fernet.generate_key().decode(), AVATAR_GENERATION_EAGER=True,
+                   AVATAR_TEMPLATE_DIR=_TMP / "no-templates")
 class GenerationTests(BaseTest):
     @classmethod
     def tearDownClass(cls):
@@ -530,7 +529,6 @@ class GenerationTests(BaseTest):
         self.assertIn(429, codes)
 
 
-# --avatar wizard rules from the finished design--
 from .measurements import WIZARD, eu_to_length_cm, length_to_eu
 from .services.generator import STAGE_KEYS, cancel_generation, run_generation, stage_states
 
