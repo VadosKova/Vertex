@@ -6,6 +6,8 @@ from pathlib import Path
 
 from django.conf import settings
 
+from .pose import add_standard_pose
+
 BODY_TARGETS = ("mass_minus", "mass_plus", "shoulders", "chest", "waist", "hips")
 
 AMPLITUDE = {
@@ -128,4 +130,5 @@ def build_avatar_glb(gender: str, params: dict, skin_rgb=None) -> bytes:
     scene["extras"] = {"morph": params, "weights": weights, "skin_rgb": skin_rgb, "template": gender,
                        "base_height_m": round(base_height, 4), "height_scale": round(factor, 4)}
     doc["asset"] = {**doc.get("asset", {}), "version": "2.0", "generator": "vertex-backend (template)"}
+    binary = add_standard_pose(doc, binary)
     return _pack(doc, binary)
