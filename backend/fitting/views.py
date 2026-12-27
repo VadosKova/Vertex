@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.http import HttpResponse
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from rest_framework import status
@@ -6,10 +7,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from avatars.models import Avatar
+from avatars.services.tryon import build_tryon_glb
 from catalog.views import visible_products
 
 from .engine import evaluate_product, evaluate_size, recommend_size
-from .morph import morph_weights
+from .morph import GARMENT, morph_weights
 from .models import TryOnItem, TryOnSession
 from . import serializers as s
 
@@ -175,3 +177,27 @@ class SessionItemDetailView(APIView):
             item.delete()
             _renumber(session)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+class SessionModelView(APIView):
+    def get(self, request, pk):
+        session = get_object_or_404(TryOnSession.objects.select_related("avatar"), pk=pk, user=request.user)
+        avatar = session.avatar
+        if avatar.status != Avatar.Status.READY or not avatar.model_file:
+            return Response({"detail": "Model is not ready."}, status=status.HTTP_404_NOT_FOUND)
+        measurements = avatar.full_measurements()[0]
+        items = []
+        qs = session.items.filter(visible=True).select_related("product__category").prefetch_related("product__sizes")
+        for item in qs:
+            product = item.product
+            kind = GARMENT.get(product.category.slug)
+            size = next((x for x in product.sizes.all() if x.label == item.size_label), None)
+            if kind is None or size is None:
+                continue
+            evaluation = evaluate_size(size, measurements, product.fabric_stretch, "uk")
+            morph = morph_weights(product.category.slug, avatar.gender, evaluation["zones"])
+            items.append({"garment": kind, "targets": morph["targets"] if morph else None, "zones": evaluation["zones"]})
+        with avatar.model_file.open("rb") as fh:
+            glb = build_tryon_glb(fh.read(), items, heatmap=request.query_params.get("heatmap") in ("1", "true"))
+        resp = HttpResponse(glb, content_type="model/gltf-binary")
+        resp["Cache-Control"] = "private, no-store"
+        return resp
